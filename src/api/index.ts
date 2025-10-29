@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios, { isAxiosError } from "axios";
 import { store } from "../storage";
 
 const api = axios.create({
@@ -15,3 +15,30 @@ api.interceptors.request.use((config)=>{
 })
 
 export default api
+
+export type RequestError = {
+  status: "error",
+  res: {
+    code: number,
+    error: string
+  }
+}
+
+export function handleError(error: any): RequestError {
+  if (isAxiosError(error)) {
+    return {
+      status: "error",
+      res: {
+        code: error.status!,
+        error: error.response?.data.error
+      }
+    }
+  }
+  return {
+    status: "error",
+    res: {
+      code: 0,
+      error: String(error)
+    }
+  }
+}

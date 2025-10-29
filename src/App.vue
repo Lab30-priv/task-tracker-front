@@ -19,6 +19,9 @@ if(localToken){
           <RouterLink to="/" :class="{ 'is-active': $route.path === '/' }">Home</RouterLink>
         </li>
         <li>
+          <RouterLink to="/projects" :class="{ 'is-active': $route.path === '/projects' }">Projects</RouterLink>
+        </li>
+        <li>
           <RouterLink to="/login" :class="{ 'is-active': $route.path === '/login' }">Login</RouterLink>
         </li>
       </ul>
