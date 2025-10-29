@@ -34,7 +34,6 @@ onMounted(async () => {
 function updateHints() {
   buttonDisabled.value = true;
   selectedUser.value = undefined;
-  console.log(inp.value);
   fitUsers.value = users.value.filter((user) =>
     (user.last_name + ' ' + user.first_name).toLowerCase().includes(inp.value.toLowerCase())
   );
@@ -48,7 +47,6 @@ function handleBlur() {
 }
 
 function handleFocus() {
-  console.log("hf");
   if (blurTimeout) {
     clearTimeout(blurTimeout);
   }

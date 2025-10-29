@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { getAllProjects, type Project } from '../api/projects';
+import { getAllProjects, type ProjectWithCounts } from '../api/projects';
 import { useRouter } from 'vue-router';
+import { Users } from 'lucide-vue-next';
 
 const router = useRouter();
 
-const projects = ref<Project[]>();
+const projects = ref<ProjectWithCounts[]>();
 
 onMounted(async () => {
   const response = await getAllProjects();
@@ -30,23 +31,31 @@ function openProjectPage(id: number){
       <tr>
         <th>Number</th>
         <th>Short Name</th>
+        <th></th>
       </tr>
     </thead>
     <tbody>
       <tr v-for="project in projects" @click="()=>{openProjectPage(project.project_id)}">
         <td>{{ project.internal_number }}</td>
         <td>{{ project.short_name }}</td>
+        <td><div class="flex-center"><Users :size="16" style="margin-right: 0.25rem;"/> {{ project.team_count }}</div></td>
       </tr>
     </tbody>
   </table>
 </template>
 
 <style>
-.projects-table td:first-child {
+.projects-table td:first-child,
+.projects-table td:last-child{
   width: 1%
 }
 
 .projects-table tbody tr {
   cursor: pointer;
+}
+
+.flex-center{
+  display: flex;
+  align-items: center;
 }
 </style>

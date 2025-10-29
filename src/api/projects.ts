@@ -11,7 +11,11 @@ export interface Project {
   short_name: string
 }
 
-type AllProjects = {status: "OK", res: Project[]} | RequestError
+export interface ProjectWithCounts extends Project {
+  team_count: number
+}
+
+type AllProjects = {status: "OK", res: ProjectWithCounts[]} | RequestError
 export async function getAllProjects(sort_by?: string, page?: number, limit?: number): Promise<AllProjects>{
   try{
     const response = await api.get("/projects", {params: {sort_by, page, limit}})
