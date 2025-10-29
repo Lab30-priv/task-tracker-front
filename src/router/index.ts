@@ -5,13 +5,15 @@ import LoginView from '../views/LoginView.vue'
 import ProfileView from '../views/ProfileView.vue'
 import ProjectsView from '../views/ProjectsView.vue'
 import ProjectView from '../views/ProjectView.vue'
+import CreateProject from '../views/CreateProject.vue'
 
 const routes = [
   { path: '/', component: HomeView },
   { path: '/login', component: LoginView },
   { path: '/profile', component: ProfileView },
   { path: '/projects', component: ProjectsView },
-  {path: '/project/:id', component: ProjectView}
+  { path: '/project/:id', component: ProjectView },
+  { path: '/projects/create', component: CreateProject }
 ]
 
 const router = createRouter({

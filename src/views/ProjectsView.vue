@@ -22,6 +22,9 @@ function openProjectPage(id: number){
 </script>
 <template>
   <h3 class="title">Projects</h3>
+  <p class="buttons">
+    <RouterLink class="button is-link" to="/projects/create">Create Project</RouterLink>
+  </p>
   <table class="projects-table table is-bordered is-fullwidth is-hoverable">
     <thead>
       <tr>
