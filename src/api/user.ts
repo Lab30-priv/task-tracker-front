@@ -31,7 +31,7 @@ export async function login(login: string, password: string): Promise<LoginRetur
   }
 }
 
-export async function info(id: number) {
+export async function info(id: number): Promise<RequestError | { status: "OK", res: User }> {
   try {
     const response = await api.get(`/users/${id}`);
     return { status: "OK", res: response.data }

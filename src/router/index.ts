@@ -6,6 +6,7 @@ import ProfileView from '../views/ProfileView.vue'
 import ProjectsView from '../views/ProjectsView.vue'
 import ProjectView from '../views/ProjectView.vue'
 import CreateProject from '../views/CreateProject.vue'
+import CreateTask from '../views/CreateTask.vue'
 
 const routes = [
   { path: '/', component: HomeView },
@@ -13,7 +14,9 @@ const routes = [
   { path: '/profile', component: ProfileView },
   { path: '/projects', component: ProjectsView },
   { path: '/project/:id', component: ProjectView },
-  { path: '/projects/create', component: CreateProject }
+  { path: '/projects/create', component: CreateProject },
+  { path: '/tasks/create', component: CreateTask },
+  { path: '/tasks/create/:id', component: CreateTask }
 ]
 
 const router = createRouter({
