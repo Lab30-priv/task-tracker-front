@@ -2,11 +2,17 @@
 import { onMounted, ref } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { getProjectInfo, type ProjectInfo } from '../api/projects';
-import { Activity, Package2, Pencil, Plus } from 'lucide-vue-next';
+import { Activity, Check, CheckCheck, ClockAlert, Delete, Ellipsis, Package2, Pencil, Play, Plus, Trash } from 'lucide-vue-next';
+import EllipsisMenu from '../components/EllipsisMenu.vue';
 
 const route = useRoute();
 const projectInfo = ref<ProjectInfo>();
 const roleNames = ["Viewer", "Contributor", "Manager"]
+
+const dateInt = new Date().getTime()
+function deadlineMissed(deadlineTime : number){
+  return dateInt > deadlineTime * 1000
+}
 
 onMounted(async () => {
   if(typeof route.params.id == 'string' ){
@@ -36,6 +42,40 @@ onMounted(async () => {
       Last action: {{ new Date(projectInfo.project.last_action_date * 1000).toLocaleString() }}
     </p> -->
     <div v-if="projectInfo.role == 0 || projectInfo.role == 1 || projectInfo.role == 2">
+      <h5 class="title is-5">Tasks</h5>
+      <table class="table is-fullwidth is-bordered tasks-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Title</th>
+            <th>Performer</th>
+            <th>Author</th>
+            <th>Deadline</th>
+          </tr>
+        </thead>
+          <tbody>
+            <tr v-for="task in projectInfo.tasks">
+              <td>
+                <span class="flex-vc">
+                  <Check v-if="task.task_status_id === 2" class="w-1em h-1em"/>
+                  <ClockAlert v-if="task.task_status_id === 1 && deadlineMissed(task.end_date)" class="w-1em h-1em"/>
+                  <Play v-else-if="task.task_status_id === 1" class="w-1em h-1em"/>
+                </span>
+              </td>
+              <td><span :class="{'has-text-danger': deadlineMissed(task.end_date)}">{{ task.title }}</span></td>
+              <td> <RouterLink :to="`/users/${task.performer_id}`">{{ task.performer_name }}</RouterLink></td>
+              <td> <RouterLink :to="`/users/${task.author_id}`">{{ task.author_name }}</RouterLink></td>
+              <td><span :class="{'has-text-danger': deadlineMissed(task.end_date)}">{{ (new Date(task.end_date*1000)).toLocaleDateString()  }}</span></td>
+              <td> <EllipsisMenu
+                :items="[
+                  {text: 'Complite', action: ()=>{console.log(task.task_id)}, icon: CheckCheck},
+                  {text: 'Edite', action: ()=>{console.log(task.task_id)}, icon: Pencil},
+                  {text: 'Delete', action: ()=>{console.log(task.task_id)}, icon: Trash},
+                ]"/> </td>
+            </tr>
+          </tbody>
+      </table>
+
       <h5 class="title is-5">Team</h5>
       <table class="table is-fullwidth is-bordered">
         <thead>
@@ -66,5 +106,10 @@ onMounted(async () => {
   }
   h3 svg{
     margin-left: .5em;
+  }
+  .tasks-table td:first-child,
+  .tasks-table td:last-child {
+    width: 1%;
+    vertical-align: middle;
   }
 </style>

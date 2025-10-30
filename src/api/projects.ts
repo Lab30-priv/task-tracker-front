@@ -1,5 +1,6 @@
 import api, { type RequestError, handleError } from ".";
 import type { UserAndRole } from "../components/SearchInput.vue";
+import type { TaskWithNames } from "./tasks";
 
 export interface Project {
   creation_date: number,
@@ -48,8 +49,10 @@ export type ProjectInfo = {
 } | {
   role: 0 | 1 | 2,
   project: Project,
-  users: UserAndRole[]
+  users: UserAndRole[],
+  tasks: TaskWithNames[]
 }
+
 export async function getProjectInfo(project_id: number): Promise<{ status: "OK", res: ProjectInfo } | RequestError> {
   try {
     const response = await api.get(`/projects/${project_id}`)

@@ -1,5 +1,25 @@
 import api, { handleError, type RequestError } from ".";
 
+
+export interface Task{
+  author_id: number,
+  description?: string,
+  end_date: number,
+  performer_id: number,
+  project_id: number,
+  report_link?: string,
+  report_text?: string,
+  start_date: number,
+  task_id: number,
+  task_status_id: number,
+  title: string
+}
+
+export interface TaskWithNames extends Task{
+  author_name: string,
+  performer_name: string,
+}
+
 export async function createTask(
   project_id: number, title: string, performer_id: number,
   author_id: number, end_date: Date, description?: string
