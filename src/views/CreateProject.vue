@@ -72,7 +72,7 @@ async function subbmit(){
         <tbody v-if="users">
           <tr v-for="user in users">
             <td>{{ user.last_name }} {{ user.first_name }}</td>
-            <td>{{ roleNames[user.role] }}</td>
+            <td>{{ roleNames[user.role_id] }}</td>
             <td style="width: 1%;"><span style="cursor: pointer;" @click="()=>{deleteUser(user.user_id)}"><Trash :size="16"/></span></td>
           </tr>
         </tbody>

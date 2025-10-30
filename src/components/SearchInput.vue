@@ -3,14 +3,14 @@ import { onMounted, ref } from 'vue';
 import { getAllUsers, type User } from '../api/user';
 
 export interface UserAndRole extends User {
-  role: number
+  role_id: number
 }
 
 const emit = defineEmits<{(e: "setUser", value: UserAndRole): void}>();
 
 function setUser(){
   if(selectedUser.value){
-    emit("setUser", {...selectedUser.value, role: parseInt(role.value)});
+    emit("setUser", {...selectedUser.value, role_id: parseInt(role.value)});
     inp.value = "";
     updateHints();
   }

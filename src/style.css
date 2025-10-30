@@ -1,4 +1,18 @@
-.main-container{
+.main-container {
   display: grid;
   grid-template-columns: auto 1fr;
+}
+
+.w-1em {
+  width: 1em;
+}
+
+.h-1em {
+  height: 1em;
+}
+
+.flex-hc{
+  display: flex;
+  align-items: center;
+  gap: .5em;
 }
