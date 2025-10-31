@@ -18,9 +18,9 @@
 }
 
 .flex-vc{
-  display: flex;
-  align-items: center;
-  gap: .5em;
+  display: flex !important;
+  align-items: center !important;
+  gap: .5em !important;
 }
 
 

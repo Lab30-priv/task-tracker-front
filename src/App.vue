@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CircleUser, Library, Layers } from 'lucide-vue-next';
 import { store } from './storage';
 const localId = localStorage.getItem("id");
 if(localId){
@@ -16,13 +17,15 @@ if(localToken){
     <aside class="menu">
       <ul class="menu-list">
         <li>
-          <RouterLink to="/" :class="{ 'is-active': $route.path === '/' }">Home</RouterLink>
+          <RouterLink to="/" :class="{ 'is-active': $route.path === '/' }" class="flex-vc"><Library class="w-1em h-1em"/> Home</RouterLink>
         </li>
         <li>
-          <RouterLink to="/projects" :class="{ 'is-active': $route.path === '/projects' }">Projects</RouterLink>
+          <RouterLink to="/projects" :class="{ 'is-active': $route.path === '/projects' }" class="flex-vc"><Layers class="w-1em h-1em"/> Projects</RouterLink>
         </li>
+      </ul>
+      <ul class="menu-list">
         <li>
-          <RouterLink to="/login" :class="{ 'is-active': $route.path === '/login' }">Login</RouterLink>
+          <RouterLink to="/profile" :class="{ 'is-active': $route.path === '/profile', 'flex-vc': true }"><CircleUser class="w-1em h-1em"/> Profile</RouterLink>
         </li>
       </ul>
     </aside>
@@ -31,3 +34,12 @@ if(localToken){
     </main>
   </div>
 </template>
+
+<style lang="css" scoped>
+aside {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+</style>
