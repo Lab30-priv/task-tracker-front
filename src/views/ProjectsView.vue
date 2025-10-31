@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue';
 import { getAllProjects, type ProjectWithCounts } from '../api/projects';
 import { useRouter } from 'vue-router';
 import { Users } from 'lucide-vue-next';
+import ModalCard from '../components/ModalCard.vue';
 
 const router = useRouter();
 
@@ -16,12 +17,16 @@ onMounted(async () => {
   console.log(response)
 })
 
-function openProjectPage(id: number){
+function openProjectPage(id: number) {
   router.push(`/project/${id}`)
 }
 
+const activeCompliteTaskModal = ref(false);
 </script>
 <template>
+  <ModalCard v-model="activeCompliteTaskModal">
+    <p>Sample modal</p>
+  </ModalCard>
   <h3 class="title">Projects</h3>
   <p class="buttons">
     <RouterLink class="button is-link" to="/projects/create">Create Project</RouterLink>
@@ -35,10 +40,14 @@ function openProjectPage(id: number){
       </tr>
     </thead>
     <tbody>
-      <tr v-for="project in projects" @click="()=>{openProjectPage(project.project_id)}">
+      <tr v-for="project in projects" @click="() => { openProjectPage(project.project_id) }">
         <td>{{ project.internal_number }}</td>
         <td>{{ project.short_name }}</td>
-        <td><div class="flex-center"><Users :size="16" style="margin-right: 0.25rem;"/> {{ project.team_count }}</div></td>
+        <td>
+          <div class="flex-center">
+            <Users :size="16" style="margin-right: 0.25rem;" /> {{ project.team_count }}
+          </div>
+        </td>
       </tr>
     </tbody>
   </table>
@@ -46,7 +55,7 @@ function openProjectPage(id: number){
 
 <style>
 .projects-table td:first-child,
-.projects-table td:last-child{
+.projects-table td:last-child {
   width: 1%
 }
 
@@ -54,7 +63,7 @@ function openProjectPage(id: number){
   cursor: pointer;
 }
 
-.flex-center{
+.flex-center {
   display: flex;
   align-items: center;
 }

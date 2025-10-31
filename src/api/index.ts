@@ -6,7 +6,7 @@ const api = axios.create({
   timeout: 1000,
 });
 
-api.interceptors.request.use((config)=>{
+api.interceptors.request.use((config) => {
   const token = store.token || localStorage.getItem("token");
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
@@ -23,6 +23,8 @@ export type RequestError = {
     error: string
   }
 }
+
+export type APICallResult<T> = Promise<RequestError | { status: "OK", res: T }>;
 
 export function handleError(error: any): RequestError {
   if (isAxiosError(error)) {

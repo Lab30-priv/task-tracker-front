@@ -2,18 +2,23 @@
 import { Ellipsis } from 'lucide-vue-next';
 import { ref, type FunctionalComponent } from 'vue';
 
+export interface EllipsisOption {
+  action: () => void,
+  text: string,
+  icon?: FunctionalComponent
+}
 const props = defineProps<{
-  items: {action: ()=>void, text: string, icon?: FunctionalComponent}[]
+  items: EllipsisOption[]
 }>()
 
 const opened = ref(false);
 </script>
 <template>
-  <div class="screen-saver" v-if="opened" @click="()=>{opened=false}"></div>
-  <div class="ellipsis-menu-wrapper" @click="()=>{opened=true}">
-    <Ellipsis class="w-1em h-1em"/>
+  <div class="screen-saver" v-if="opened" @click="() => { opened = false }"></div>
+  <div class="ellipsis-menu-wrapper" @click="() => { opened = true }">
+    <Ellipsis class="w-1em h-1em" />
     <ul class="ellipsis-menu" v-if="opened">
-      <li v-for="item in props.items" @click="(e)=>{e.stopPropagation(); opened=false; item.action()}">
+      <li v-for="item in props.items" @click="(e) => { e.stopPropagation(); opened = false; item.action() }">
         <component :is="item.icon" class="w-1em h-1em"></component>
         {{ item.text }}
       </li>
@@ -21,13 +26,14 @@ const opened = ref(false);
   </div>
 </template>
 <style>
-.ellipsis-menu-wrapper{
+.ellipsis-menu-wrapper {
   position: relative;
   /* display: flex;
   align-items: center;
   justify-content: center; */
 }
-.ellipsis-menu-wrapper ul{
+
+.ellipsis-menu-wrapper ul {
   position: absolute;
   right: 0;
   background-color: var(--bulma-scheme-main);
@@ -35,7 +41,8 @@ const opened = ref(false);
   box-shadow: var(--bulma-shadow);
   z-index: 100;
 }
-.ellipsis-menu-wrapper li{
+
+.ellipsis-menu-wrapper li {
   padding: 0.5em 0.75em;
   background-color: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), calc(var(--bulma-scheme-main-l) + var(--bulma-ellipsis-menu-item-background-l-delta)));
   border-radius: var(--bulma-radius-small);
@@ -45,12 +52,14 @@ const opened = ref(false);
   display: flex;
   align-items: center;
   gap: 0.25em;
+  white-space: nowrap;
 }
-.ellipsis-menu-wrapper li:hover{
+
+.ellipsis-menu-wrapper li:hover {
   --bulma-ellipsis-menu-item-background-l-delta: var(--bulma-hover-background-l-delta);
 }
 
-.screen-saver{
+.screen-saver {
   z-index: 99;
   position: fixed;
   width: 100vw;

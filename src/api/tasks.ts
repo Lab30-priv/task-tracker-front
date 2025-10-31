@@ -1,7 +1,7 @@
-import api, { handleError, type RequestError } from ".";
+import api, { handleError, type APICallResult, type RequestError } from ".";
 
 
-export interface Task{
+export interface Task {
   author_id: number,
   description?: string,
   end_date: number,
@@ -15,7 +15,7 @@ export interface Task{
   title: string
 }
 
-export interface TaskWithNames extends Task{
+export interface TaskWithNames extends Task {
   author_name: string,
   performer_name: string,
 }
@@ -23,9 +23,9 @@ export interface TaskWithNames extends Task{
 export async function createTask(
   project_id: number, title: string, performer_id: number,
   author_id: number, end_date: Date, description?: string
-) : Promise<RequestError | {status: "OK", res: {task_id: number}}> {
-  try{
-    const response = await api.post('/tasks',  {
+): Promise<RequestError | { status: "OK", res: { task_id: number } }> {
+  try {
+    const response = await api.post('/tasks', {
       project_id,
       title,
       performer_id,
@@ -34,10 +34,34 @@ export async function createTask(
       description,
     })
     return {
-      status: "OK", 
+      status: "OK",
       res: response.data
     }
-  } catch (err){
+  } catch (err) {
     return handleError(err);
+  }
+}
+
+export async function compliteTask(task_id: number, report_link?: string, report_text?: string): APICallResult<{ message: string }> {
+  try {
+    const response = await api.put(`/tasks/${task_id}/done`, { report_link, report_text })
+    return {
+      status: "OK",
+      res: response.data
+    }
+  } catch (error) {
+    return handleError(error)
+  }
+}
+
+export async function removeReport(task_id: number): APICallResult<{ message: string }> {
+  try {
+    const response = await api.post(`/tasks/${task_id}/revoke`)
+    return {
+      status: "OK",
+      res: response.data
+    }
+  } catch (error) {
+    return handleError(error)
   }
 }
