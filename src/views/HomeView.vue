@@ -1,3 +1,134 @@
+<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import ProjectCard from '../components/ProjectCard.vue';
+import { getUserProjects, type TaskWithNamesProjet, type ProjectWithCountsRole, getUserTasks } from '../api/user';
+import { store } from '../storage';
+import { deadlineMissed } from '../utils';
+import { CheckCheck, FilePen, FileText, Pencil, TableOfContents, Trash, Check, ClockAlert, Play } from 'lucide-vue-next';
+import type { EllipsisOption } from '../components/EllipsisMenu.vue';
+import type { ModeTaskModal } from '../components/ModalTask/ReportFormContent.vue';
+import ModalTask from '../components/ModalTask/ModalTask.vue';
+import EllipsisMenu from '../components/EllipsisMenu.vue';
+
+const projects = ref<ProjectWithCountsRole[]>();
+const tasks = ref<TaskWithNamesProjet[]>();
+
+const dateInt = new Date().getTime()
+
+onMounted(() => {
+  getUserProjects(store.id).then(response => {
+    if (response.status === "OK") {
+      projects.value = response.res;
+    }
+  });
+
+  getUserTasks(store.id).then(response => {
+    if (response.status === "OK") {
+      tasks.value = response.res;
+    }
+  })
+})
+
+const selectedTask = ref<TaskWithNamesProjet>();
+const activeTaskModal = ref(false);
+const modeTaskModal = ref<ModeTaskModal>();
+
+function generateTaskOptions(task: TaskWithNamesProjet) {
+  const options: EllipsisOption[] = [
+    {
+      text: 'Details',
+      action: () => { activeTaskModal.value = true; selectedTask.value = task; modeTaskModal.value = 'view' },
+      icon: TableOfContents
+    }
+  ];
+  if (task.task_status_id === 2) {
+    if (!task.report_text && task.report_link) {
+      options.push({
+        text: 'View Report',
+        action: () => { window.open(task.report_link, '_blank') },
+        icon: FileText
+      })
+    }
+    if (task.report_text) {
+      options.push({
+        text: 'View Report',
+        action: () => { selectedTask.value = task; modeTaskModal.value = 'view-report'; activeTaskModal.value = true },
+        icon: FileText
+      })
+    }
+    options.push({
+      text: 'Edit Report',
+      action: () => { selectedTask.value = task; modeTaskModal.value = 'edit-report'; activeTaskModal.value = true },
+      icon: FilePen
+    })
+  }
+  if (task.task_status_id === 1) {
+    options.push({
+      text: 'Complite',
+      action: () => { activeTaskModal.value = true; selectedTask.value = task; modeTaskModal.value = 'edit-report' },
+      icon: CheckCheck
+    })
+  }
+  options.push(
+    { text: 'Edit', action: () => { console.log(task.task_id) }, icon: Pencil },
+    { text: 'Delete', action: () => { console.log(task.task_id) }, icon: Trash },
+  )
+  return options
+}
+</script>
+
 <template>
-    Home
+  <ModalTask v-model="activeTaskModal" :task="selectedTask!" :mode="modeTaskModal!" />
+  <template v-if="tasks">
+    <h3 class="title">Tasks</h3>
+    <table class="table is-fullwidth is-bordered tasks-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Title</th>
+          <th>Deadline</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="task in tasks">
+          <td>
+            <span class="flex-vc">
+              <Check v-if="task.task_status_id === 2" class="w-1em h-1em" />
+              <ClockAlert v-if="task.task_status_id === 1 && deadlineMissed(task.end_date, dateInt)"
+                class="w-1em h-1em" />
+              <Play v-else-if="task.task_status_id === 1" class="w-1em h-1em" />
+            </span>
+          </td>
+          <td><span
+              :class="{ 'has-text-danger': deadlineMissed(task.end_date, dateInt) && task.task_status_id === 1, 'has-text-success': task.task_status_id === 2 }">{{
+                task.title }}</span></td>
+          <td><span
+              :class="{ 'has-text-danger': deadlineMissed(task.end_date, dateInt) && task.task_status_id === 1 }">{{
+                (new
+                  Date(task.end_date * 1000)).toLocaleDateString() }}</span></td>
+          <td>
+            <EllipsisMenu :items="generateTaskOptions(task)" />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </template>
+  <template v-if="projects">
+    <h3 class="title">Projects</h3>
+    <div class="projects-grid">
+      <ProjectCard v-for="project in projects" :project="project" />
+    </div>
+  </template>
 </template>
+
+<style lang="css" scoped>
+.projects-grid {
+  display: grid;
+  gap: 1em;
+  grid-template-columns: repeat(3, calc(33% - 0.33em));
+}
+
+.projects-grid>div {
+  margin-bottom: 0;
+}
+</style>

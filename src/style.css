@@ -22,3 +22,10 @@
   align-items: center;
   gap: .5em;
 }
+
+
+.tasks-table td:first-child,
+.tasks-table td:last-child {
+  width: 1%;
+  vertical-align: middle;
+}

@@ -4,17 +4,16 @@ import { RouterLink, useRoute } from 'vue-router';
 import { getProjectInfo, type ProjectInfo } from '../api/projects';
 import { Activity, Check, CheckCheck, ClockAlert, FilePen, FileText, Package2, Pencil, Play, Plus, TableOfContents, Trash } from 'lucide-vue-next';
 import EllipsisMenu, { type EllipsisOption } from '../components/EllipsisMenu.vue';
-import ModalCompliteTask, { type ModeTaskModal } from '../components/ModalTask/ModalTask.vue';
+import ModalTask, { type ModeTaskModal } from '../components/ModalTask/ModalTask.vue';
 import { type TaskWithNames } from '../api/tasks';
+import { deadlineMissed } from '../utils';
+
 
 const route = useRoute();
 const projectInfo = ref<ProjectInfo>();
 const roleNames = ["Viewer", "Contributor", "Manager"]
 
 const dateInt = new Date().getTime()
-function deadlineMissed(deadlineTime: number) {
-  return dateInt > deadlineTime * 1000
-}
 
 onMounted(async () => {
   if (typeof route.params.id == 'string') {
@@ -74,9 +73,7 @@ function generateTaskOptions(task: TaskWithNames) {
 }
 </script>
 <template>
-  <ModalCompliteTask v-model="activeTaskModal" :task="selectedTask!" :mode="modeTaskModal!">
-    <p>Sample modal</p>
-  </ModalCompliteTask>
+  <ModalTask v-model="activeTaskModal" :task="selectedTask!" :mode="modeTaskModal!" />
   <div v-if="projectInfo">
     <h3 class="title">
       Project {{ projectInfo.project.internal_number }}: {{ projectInfo.project.short_name }}
@@ -114,17 +111,17 @@ function generateTaskOptions(task: TaskWithNames) {
             <td>
               <span class="flex-vc">
                 <Check v-if="task.task_status_id === 2" class="w-1em h-1em" />
-                <ClockAlert v-if="task.task_status_id === 1 && deadlineMissed(task.end_date)" class="w-1em h-1em" />
+                <ClockAlert v-if="task.task_status_id === 1 && deadlineMissed(task.end_date, dateInt)" class="w-1em h-1em" />
                 <Play v-else-if="task.task_status_id === 1" class="w-1em h-1em" />
               </span>
             </td>
             <td><span
-                :class="{ 'has-text-danger': deadlineMissed(task.end_date) && task.task_status_id === 1, 'has-text-success': task.task_status_id === 2 }">{{
+                :class="{ 'has-text-danger': deadlineMissed(task.end_date, dateInt) && task.task_status_id === 1, 'has-text-success': task.task_status_id === 2 }">{{
                   task.title }}</span></td>
             <td>
               <RouterLink :to="`/users/${task.performer_id}`">{{ task.performer_name }}</RouterLink>
             </td>
-            <td><span :class="{ 'has-text-danger': deadlineMissed(task.end_date) && task.task_status_id === 1 }">{{ (new
+            <td><span :class="{ 'has-text-danger': deadlineMissed(task.end_date, dateInt) && task.task_status_id === 1 }">{{ (new
               Date(task.end_date * 1000)).toLocaleDateString() }}</span></td>
             <td>
               <EllipsisMenu :items="generateTaskOptions(task)" />
@@ -164,11 +161,5 @@ h3 {
 
 h3 svg {
   margin-left: .5em;
-}
-
-.tasks-table td:first-child,
-.tasks-table td:last-child {
-  width: 1%;
-  vertical-align: middle;
 }
 </style>

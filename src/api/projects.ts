@@ -13,7 +13,9 @@ export interface Project {
 }
 
 export interface ProjectWithCounts extends Project {
-  team_count: number
+  team_count: number,
+  tasks_count: number,
+  tasks_done_count: number
 }
 
 type AllProjects = { status: "OK", res: ProjectWithCounts[] } | RequestError

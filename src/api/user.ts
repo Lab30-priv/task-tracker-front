@@ -1,4 +1,6 @@
-import api, { handleError, type RequestError } from ".";
+import api, { handleError, type APICallResult, type RequestError } from ".";
+import type { ProjectWithCounts } from "./projects";
+import type { TaskWithNames } from "./tasks";
 
 interface LoginReturnOK {
   token: string,
@@ -35,7 +37,7 @@ export async function info(id: number): Promise<RequestError | { status: "OK", r
   try {
     const response = await api.get(`/users/${id}`);
     return { status: "OK", res: response.data }
-  } catch (error){
+  } catch (error) {
     return handleError(error)
   }
 }
@@ -43,8 +45,36 @@ export async function info(id: number): Promise<RequestError | { status: "OK", r
 export async function getAllUsers(): Promise<RequestError | { status: "OK"; res: User[]; }> {
   try {
     const response = await api.get(`/users`);
-    return {status: "OK", res: response.data}
-  } catch (error){
+    return { status: "OK", res: response.data }
+  } catch (error) {
+    return handleError(error)
+  }
+}
+
+export interface ProjectWithCountsRole extends ProjectWithCounts {
+  role_id: number
+}
+export async function getUserProjects(
+  user_id: number, sort_by?: string, limit?: number, page?: number
+): APICallResult<ProjectWithCountsRole[]> {
+  try {
+    const response = await api.get(`/projects/user/${user_id}`, { params: { page, limit, sort_by } });
+    return { status: "OK", res: response.data }
+  } catch (error) {
+    return handleError(error)
+  }
+}
+
+export interface TaskWithNamesProjet extends TaskWithNames {
+  project_id: number,
+  short_name: string,
+  internal_number: string
+}
+export async function getUserTasks(user_id: number): APICallResult<TaskWithNamesProjet[]> {
+  try {
+    const response = await api.get(`/tasks/user/${user_id}`);
+    return { status: "OK", res: response.data }
+  } catch (error) {
     return handleError(error)
   }
 }
