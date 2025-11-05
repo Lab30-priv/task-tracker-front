@@ -9,6 +9,7 @@ import type { EllipsisOption } from '../components/EllipsisMenu.vue';
 import type { ModeTaskModal } from '../components/ModalTask/ReportFormContent.vue';
 import ModalTask from '../components/ModalTask/ModalTask.vue';
 import EllipsisMenu from '../components/EllipsisMenu.vue';
+import { deleteTask } from '../api/tasks';
 
 const projects = ref<ProjectWithCountsRole[]>();
 const tasks = ref<TaskWithNamesProjet[]>();
@@ -71,7 +72,17 @@ function generateTaskOptions(task: TaskWithNamesProjet) {
   }
   options.push(
     { text: 'Edit', action: () => { console.log(task.task_id) }, icon: Pencil },
-    { text: 'Delete', action: () => { console.log(task.task_id) }, icon: Trash },
+    {
+      text: 'Delete',
+      action: () => { 
+        deleteTask(task.task_id).then(response => {
+          if(response.status === "error"){
+            alert(response.res.error);
+          }
+        })
+      },
+      icon: Trash
+    },
   )
   return options
 }

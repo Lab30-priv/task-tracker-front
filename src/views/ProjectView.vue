@@ -5,7 +5,7 @@ import { getProjectInfo, type ProjectInfo } from '../api/projects';
 import { Activity, Check, CheckCheck, ClockAlert, FilePen, FileText, Package2, Pencil, Play, Plus, TableOfContents, Trash } from 'lucide-vue-next';
 import EllipsisMenu, { type EllipsisOption } from '../components/EllipsisMenu.vue';
 import ModalTask, { type ModeTaskModal } from '../components/ModalTask/ModalTask.vue';
-import { type TaskWithNames } from '../api/tasks';
+import { deleteTask, type TaskWithNames } from '../api/tasks';
 import { deadlineMissed } from '../utils';
 
 
@@ -67,7 +67,17 @@ function generateTaskOptions(task: TaskWithNames) {
   }
   options.push(
     { text: 'Edit', action: () => { console.log(task.task_id) }, icon: Pencil },
-    { text: 'Delete', action: () => { console.log(task.task_id) }, icon: Trash },
+    {
+      text: 'Delete',
+      action: () => { 
+        deleteTask(task.task_id).then(response => {
+          if(response.status === "error"){
+            alert(response.res.error);
+          }
+        })
+      },
+      icon: Trash
+    },
   )
   return options
 }

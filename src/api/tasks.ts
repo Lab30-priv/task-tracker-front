@@ -65,3 +65,15 @@ export async function removeReport(task_id: number): APICallResult<{ message: st
     return handleError(error)
   }
 }
+
+export async function deleteTask(task_id: number): APICallResult<{deleted_task_id: number}>{
+    try {
+    const response = await api.delete(`/tasks/${task_id}`)
+    return {
+      status: "OK",
+      res: response.data
+    }
+  } catch (error) {
+    return handleError(error)
+  }
+}
