@@ -78,3 +78,12 @@ export async function getUserTasks(user_id: number): APICallResult<TaskWithNames
     return handleError(error)
   }
 }
+
+export async function endAllSessions(): APICallResult<{message: string}>{
+  try{
+    const response = await api.get('/end_all_sessions');
+    return { status: "OK", res: response.data }
+  } catch (error) {
+    return handleError(error)
+  }
+}

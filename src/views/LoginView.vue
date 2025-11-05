@@ -34,6 +34,8 @@ async function submit(){
     localStorage.setItem("id", String(response.res.id));
 
     console.log(response.res.token);
+
+    router.push('/');
   } else {
     errorText.value = response.res.error;
   }

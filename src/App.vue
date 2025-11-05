@@ -11,6 +11,13 @@ if(localToken){
   store.token = localToken
 }
 
+if(!store.id || !store.token){
+  localStorage.removeItem("token");
+  localStorage.removeItem("id");
+  store.id = 0;
+  store.token = "";
+}
+
 </script>
 <template>
   <div class="main-container">
@@ -24,8 +31,11 @@ if(localToken){
         </li>
       </ul>
       <ul class="menu-list">
-        <li>
+        <li v-if="store.id && store.token">
           <RouterLink to="/profile" :class="{ 'is-active': $route.path === '/profile', 'flex-vc': true }"><CircleUser class="w-1em h-1em"/> Profile</RouterLink>
+        </li>
+        <li v-else>
+          <RouterLink to="/login" :class="{ 'is-active': $route.path === '/login', 'flex-vc': true }"><CircleUser class="w-1em h-1em"/> Login</RouterLink>
         </li>
       </ul>
     </aside>
