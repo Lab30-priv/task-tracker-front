@@ -3,6 +3,7 @@ import { ref } from 'vue';
 import SearchInput, {type UserAndRole} from '../components/SearchInput.vue';
 import { Trash } from 'lucide-vue-next';
 import { createProject } from '../api/projects';
+import { toast } from 'vue3-toastify';
 
 
 const users = ref<UserAndRole[]>([]);
@@ -30,6 +31,8 @@ async function subbmit(){
   const response = await createProject(internalNumber.value, name.value, shortName.value, users.value);
   if(response.status == 'OK'){
     projectId.value = response.res.project_id;
+  } else if (response.status === "error"){
+    toast(`Network error ${response.res.code}: ${response.res.error}`)
   }
 }
 </script>

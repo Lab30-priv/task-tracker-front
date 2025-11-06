@@ -2,7 +2,7 @@ import axios, { isAxiosError } from "axios";
 import { store } from "../storage";
 
 const api = axios.create({
-  baseURL: 'http://127.0.0.1:5000',
+  baseURL: 'http://127.0.0.1:5050',
   timeout: 1000,
 });
 
@@ -27,12 +27,23 @@ export type RequestError = {
 export type APICallResult<T> = Promise<RequestError | { status: "OK", res: T }>;
 
 export function handleError(error: any): RequestError {
+  console.log("my", error);
   if (isAxiosError(error)) {
-    return {
-      status: "error",
-      res: {
-        code: error.status!,
-        error: error.response?.data.error
+    if(error.response){
+      return {
+        status: "error",
+        res: {
+          code: error.status!,
+          error: error.response?.data.error
+        }
+      }
+    } else {
+      return {
+        status: "error",
+        res: {
+          code: error.status!,
+          error: error.message
+        }
       }
     }
   }

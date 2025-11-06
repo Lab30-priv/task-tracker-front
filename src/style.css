@@ -29,3 +29,25 @@
   width: 1%;
   vertical-align: middle;
 }
+
+:root{
+  --toastify-color-light: var(--bulma-scheme-main);
+  --toastify-color-dark: var(--bulma-scheme-main);
+  --toastify-font-family: var(--bulma-body-family);
+  --toastify-text-color-light: var(--bulma-text);
+  --toastify-text-color-dark: var(--bulma-text);
+}
+
+.Toastify__toast{
+  box-shadow: var(--bulma-shadow);
+  border-radius: var(--bulma-radius);
+}
+
+.Toastify__close-button--light{
+  color: var(--bulma-text);
+}
+
+.Toastify__close-button--dark{
+  color: var(--bulma-text);
+}
+
