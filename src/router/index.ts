@@ -11,20 +11,32 @@ import UserView from '../views/UserView.vue'
 
 const routes = [
   { path: '/', component: HomeView },
-  { path: '/login', component: LoginView },
+  { path: '/login', component: LoginView, meta: { layout: "login", dontRequiresAuth: true } },
   { path: '/profile', component: ProfileView },
   { path: '/projects', component: ProjectsView },
   { path: '/project/:id', component: ProjectView },
   { path: '/projects/create', component: CreateProject },
   { path: '/tasks/create', component: CreateTask },
   { path: '/tasks/create/:id', component: CreateTask },
-  { path: '/tasks/edit/:id', component: CreateTask},
-  { path: '/users/:id', component: UserView}
+  { path: '/tasks/edit/:id', component: CreateTask },
+  { path: '/users/:id', component: UserView }
 ]
 
 const router = createRouter({
   history: createWebHistory(),
   routes,
 })
+
+router.beforeEach((to, _, next) => {
+  const isAuthenticated = localStorage.getItem("token");
+
+  if (!to.meta.dontRequiresAuth && !isAuthenticated) {
+    // Redirect to login if the route requires auth and the user is not logged in
+    next('/login');
+  } else {
+    // Proceed to the route
+    next();
+  }
+});
 
 export default router
