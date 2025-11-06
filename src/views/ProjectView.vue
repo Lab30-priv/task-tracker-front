@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { RouterLink, useRoute } from 'vue-router';
+import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { getProjectInfo, type ProjectInfo } from '../api/projects';
 import { Activity, Check, CheckCheck, ClockAlert, FilePen, FileText, Package2, Pencil, Play, Plus, TableOfContents, Trash } from 'lucide-vue-next';
 import EllipsisMenu, { type EllipsisOption } from '../components/EllipsisMenu.vue';
@@ -12,6 +12,7 @@ import { toast } from 'vue3-toastify';
 
 const tasks = useTasksStore();
 
+const router = useRouter();
 const route = useRoute();
 const projectInfo = ref<ProjectInfo>();
 const roleNames = ["Viewer", "Contributor", "Manager"]
@@ -72,7 +73,7 @@ function generateTaskOptions(task: TaskWithNames) {
     })
   }
   options.push(
-    { text: 'Edit', action: () => { console.log(task.task_id) }, icon: Pencil },
+    { text: 'Edit', action: () => { router.push(`/tasks/edit/${task.task_id}`) }, icon: Pencil },
     {
       text: 'Delete',
       action: () => { 

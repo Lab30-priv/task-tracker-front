@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
+
+const props = defineProps<{
+  modelValue?: Date
+}>();
 
 const emit = defineEmits<{
   (e: 'update:modelValue', value: Date | null): void;
@@ -62,6 +66,17 @@ function handleKeydown(e: KeyboardEvent) {
     emit('update:modelValue', null)
   }
 }
+
+watch(()=>props.modelValue, newValue=>{
+  if(newValue){
+    const year = newValue.getFullYear();
+    const month = String(newValue.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+    const day = String(newValue.getDate()).padStart(2, '0');
+
+    inputed = `${year}${month}${day}`.split("");
+    dateString.value = generateMask(inputed);
+  }
+})
 </script>
 
 <template>

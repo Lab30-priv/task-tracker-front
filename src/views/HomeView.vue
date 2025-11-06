@@ -11,10 +11,12 @@ import ModalTask from '../components/ModalTask/ModalTask.vue';
 import EllipsisMenu from '../components/EllipsisMenu.vue';
 import { deleteTask } from '../api/tasks';
 import { useTasksStore } from '../storage/tasks';
+import { useRouter } from 'vue-router';
 
 const tasks = useTasksStore();
 const projects = ref<ProjectWithCountsRole[]>();
 
+const router = useRouter();
 
 const dateInt = new Date().getTime()
 
@@ -74,7 +76,7 @@ function generateTaskOptions(task: TaskWithNamesProjet) {
     })
   }
   options.push(
-    { text: 'Edit', action: () => { console.log(task.task_id) }, icon: Pencil },
+    { text: 'Edit', action: () => { router.push(`/tasks/edit/${task.task_id}`) }, icon: Pencil },
     {
       text: 'Delete',
       action: () => { 

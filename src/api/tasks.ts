@@ -22,7 +22,7 @@ export interface TaskWithNames extends Task {
 
 export async function createTask(
   project_id: number, title: string, performer_id: number,
-  author_id: number, end_date: Date, description?: string
+  author_id: number, end_date: Date, description?: string, task_id?: number
 ): Promise<RequestError | { status: "OK", res: { task_id: number } }> {
   try {
     const response = await api.post('/tasks', {
@@ -32,6 +32,7 @@ export async function createTask(
       author_id,
       end_date: end_date.getTime() / 1000,
       description,
+      task_id
     })
     return {
       status: "OK",
@@ -66,9 +67,21 @@ export async function removeReport(task_id: number): APICallResult<{ message: st
   }
 }
 
-export async function deleteTask(task_id: number): APICallResult<{deleted_task_id: number}>{
-    try {
+export async function deleteTask(task_id: number): APICallResult<{ deleted_task_id: number }> {
+  try {
     const response = await api.delete(`/tasks/${task_id}`)
+    return {
+      status: "OK",
+      res: response.data
+    }
+  } catch (error) {
+    return handleError(error)
+  }
+}
+
+export async function taskInfo(task_id: number): APICallResult<Task> {
+  try {
+    const response = await api.get(`/tasks/${task_id}`)
     return {
       status: "OK",
       res: response.data

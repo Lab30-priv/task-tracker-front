@@ -18,6 +18,7 @@ const routes = [
   { path: '/projects/create', component: CreateProject },
   { path: '/tasks/create', component: CreateTask },
   { path: '/tasks/create/:id', component: CreateTask },
+  { path: '/tasks/edit/:id', component: CreateTask},
   { path: '/users/:id', component: UserView}
 ]
 
