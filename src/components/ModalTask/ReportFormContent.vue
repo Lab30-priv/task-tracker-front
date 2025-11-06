@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { compliteTask, removeReport, type TaskWithNames } from '../../api/tasks';
+import { useTasksStore } from '../../storage/tasks';
+
 
 export type ModeTaskModal = "view" | "edit-report" | "view-report";
 
+const tasks = useTasksStore();
 const props = defineProps<{
   task: TaskWithNames,
   close: () => void;
@@ -22,7 +25,12 @@ async function submit() {
   if (props.task) {
     const response = await compliteTask(props.task.task_id, reportLink.value, reportText.value)
     if (response.status === "OK") {
-      props.close()
+      props.close();
+      if(tasks.tasksType === "project"){
+        tasks.fetchTasks(props.task.project_id);
+      } else if(tasks.tasksType === "user"){
+        tasks.fetchTasks(props.task.performer_id);
+      }
     } else {
       isError.value = true
       message.value = response.res.error
@@ -42,7 +50,12 @@ async function revoke() {
   message.value = ""
   const response = await removeReport(props.task.task_id);
   if (response.status === "OK") {
-    props.close()
+    props.close();
+    if(tasks.tasksType === "project"){
+      tasks.fetchTasks(props.task.project_id);
+    } else if(tasks.tasksType === "user"){
+      tasks.fetchTasks(props.task.performer_id);
+    }
   } else {
     isError.value = true
     message.value = response.res.error

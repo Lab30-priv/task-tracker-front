@@ -10,13 +10,16 @@ import type { ModeTaskModal } from '../components/ModalTask/ReportFormContent.vu
 import ModalTask from '../components/ModalTask/ModalTask.vue';
 import EllipsisMenu from '../components/EllipsisMenu.vue';
 import { deleteTask } from '../api/tasks';
+import { useTasksStore } from '../storage/tasks';
 
+const tasks = useTasksStore();
 const projects = ref<ProjectWithCountsRole[]>();
-const tasks = ref<TaskWithNamesProjet[]>();
+
 
 const dateInt = new Date().getTime()
 
 onMounted(() => {
+  tasks.$patch({tasksType: "user"});
   getUserProjects(store.id).then(response => {
     if (response.status === "OK") {
       projects.value = response.res;
@@ -25,7 +28,7 @@ onMounted(() => {
 
   getUserTasks(store.id).then(response => {
     if (response.status === "OK") {
-      tasks.value = response.res;
+      tasks.$patch({tasks: response.res});
     }
   })
 })
@@ -78,6 +81,8 @@ function generateTaskOptions(task: TaskWithNamesProjet) {
         deleteTask(task.task_id).then(response => {
           if(response.status === "error"){
             alert(response.res.error);
+          } else if(response.status === "OK"){
+            tasks.fetchTasks(store.id);
           }
         })
       },
@@ -90,7 +95,7 @@ function generateTaskOptions(task: TaskWithNamesProjet) {
 
 <template>
   <ModalTask v-model="activeTaskModal" :task="selectedTask!" :mode="modeTaskModal!" />
-  <template v-if="tasks">
+  <template v-if="tasks.tasks">
     <h3 class="title">Tasks</h3>
     <table class="table is-fullwidth is-bordered tasks-table">
       <thead>
@@ -101,7 +106,7 @@ function generateTaskOptions(task: TaskWithNamesProjet) {
         </tr>
       </thead>
       <tbody>
-        <tr v-for="task in tasks">
+        <tr v-for="task in tasks.tasks as TaskWithNamesProjet[]">
           <td>
             <span class="flex-vc">
               <Check v-if="task.task_status_id === 2" class="w-1em h-1em" />

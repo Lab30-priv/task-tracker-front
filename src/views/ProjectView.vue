@@ -7,7 +7,10 @@ import EllipsisMenu, { type EllipsisOption } from '../components/EllipsisMenu.vu
 import ModalTask, { type ModeTaskModal } from '../components/ModalTask/ModalTask.vue';
 import { deleteTask, type TaskWithNames } from '../api/tasks';
 import { deadlineMissed } from '../utils';
+import { useTasksStore } from '../storage/tasks';
+import { toast } from 'vue3-toastify';
 
+const tasks = useTasksStore();
 
 const route = useRoute();
 const projectInfo = ref<ProjectInfo>();
@@ -16,11 +19,14 @@ const roleNames = ["Viewer", "Contributor", "Manager"]
 const dateInt = new Date().getTime()
 
 onMounted(async () => {
+  tasks.$patch({tasksType: "project"})
   if (typeof route.params.id == 'string') {
     const response = await getProjectInfo(parseInt(route.params.id));
     if (response.status === "OK") {
       projectInfo.value = response.res;
-      console.log(response.res)
+      if(response.res.role === 0 || response.res.role === 1 || response.res.role === 2){
+        tasks.$patch({tasks: response.res.tasks})
+      }
     }
   }
 })
@@ -72,7 +78,9 @@ function generateTaskOptions(task: TaskWithNames) {
       action: () => { 
         deleteTask(task.task_id).then(response => {
           if(response.status === "error"){
-            alert(response.res.error);
+            toast(response.res.error);
+          } else if (response.status === "OK"){
+            tasks.fetchTasks(projectInfo.value!.project.project_id);
           }
         })
       },
@@ -117,7 +125,7 @@ function generateTaskOptions(task: TaskWithNames) {
           </tr>
         </thead>
         <tbody>
-          <tr v-for="task in projectInfo.tasks">
+          <tr v-for="task in tasks.tasks">
             <td>
               <span class="flex-vc">
                 <Check v-if="task.task_status_id === 2" class="w-1em h-1em" />
