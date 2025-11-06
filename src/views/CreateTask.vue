@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref, watch, computed } from 'vue';
+import { onMounted, ref, watch, computed, nextTick } from 'vue';
 import { useRoute } from 'vue-router';
 import SearchInputUniversal from '../components/SearchInputUniversal.vue';
 import { getAllProjects, getProjectInfo, type Project } from '../api/projects';
@@ -8,6 +8,7 @@ import { info } from '../api/user';
 import { store } from '../storage';
 import DateInput from '../components/DateInput.vue';
 import { createTask } from '../api/tasks';
+import { toast } from 'vue3-toastify';
 
 
 const route = useRoute();
@@ -29,10 +30,26 @@ const deadlineDate = ref<Date>();
 const succes = ref<boolean>(false);
 
 onMounted(async () => {
-  const response = await getAllProjects(undefined, undefined, 1000000); //TODO: fix limit, projects avalible for me
-  if(response.status == "OK"){
-    projects.value = response.res
+  let id: number | null = null;
+  if(typeof route.params.id === "string"){
+    id = parseInt(route.params.id);
   }
+  
+  let response = await getAllProjects(undefined, undefined, 1000000) //TODO: fix limit, projects avalible for me
+
+  if(response.status == "OK"){
+    projects.value = response.res;
+    if(id){
+      const possibleProjects = response.res.filter((project) => project.project_id === id)
+      if(possibleProjects.length < 1){
+        toast(`Project with id=${id} doesn't exist or you have no rights to add task to the project`)
+      } else {
+        await nextTick(); //TODO: wtf? 
+        selectedProject.value = possibleProjects[0];
+      }
+    }
+  }
+
   const authorResponse = await info(store.id);
   if(authorResponse.status === "OK"){
     authorName.value = authorResponse.res.last_name + ' ' + authorResponse.res.first_name

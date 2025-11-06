@@ -27,7 +27,7 @@ const selectedItem = ref<SearchItem | null>(props.modelValue || null);
 const isDisabled = computed(() => props.items === null || props.items === undefined);
 
 // Clear selected item and input if :items changes to null or undefined
-watch(() => props.items, (newItems) => {
+watch(() => props.items, () => {
   // if (newItems === null || newItems === undefined) {
     selectedItem.value = null;
     inp.value = "";
