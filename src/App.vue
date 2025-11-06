@@ -52,4 +52,9 @@ aside {
   flex-direction: column;
   justify-content: space-between;
 }
+main{
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 1em;
+}
 </style>

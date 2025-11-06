@@ -143,7 +143,7 @@ function generateTaskOptions(task: TaskWithNamesProjet) {
 .projects-grid {
   display: grid;
   gap: 1em;
-  grid-template-columns: repeat(3, calc(33% - 0.33em));
+  grid-template-columns: repeat(3, calc((100% - 2em) / 3));
 }
 
 .projects-grid>div {

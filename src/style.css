@@ -1,3 +1,27 @@
+:root{
+  --bulma-scheme-h: 48deg;
+  --bulma-scheme-s: 33%;
+  --bulma-scheme-main-l: 97%;
+
+  --bulma-link-h: 240deg;
+  --bulma-link-s: 5%;
+  --bulma-link-l: 28%;
+
+  --bulma-text-h: 48deg;
+  --bulma-text-s: 36%;
+  --bulma-text-l: 10%;
+}
+.button.is-danger{
+  --bulma-button-color-l: 97%;
+}
+.button.is-success{
+  --bulma-button-color-l: 97%;
+}
+html {
+  max-height: 100vh;
+  overflow-y: hidden;
+}
+
 .main-container {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -50,4 +74,3 @@
 .Toastify__close-button--dark{
   color: var(--bulma-text);
 }
-

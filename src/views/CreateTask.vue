@@ -190,6 +190,6 @@ onUnmounted(()=>{
 
   <div class="field">
     <button class="button is-link" :disabled="forceButtonDisable || !(!!selectedProject && !!selectedPerformer && !!deadlineDate && !!title)" @click="submit">{{mode === 'create' ? "Add Task" : "Edit task"}}</button>
-    <p class="has-text-success" v-if="succes">Task has been successfuly {{ mode === 'create' ? "created" : "edited" }} <a @click="$router.go(-1)">Return to previous page</a></p>
+    <p class="has-text-success" v-if="succes">Task has been successfuly {{ mode === 'create' ? "created" : "edited" }} <a @click="$router.go(-1)" class="is-underlined">Return to previous page</a></p>
   </div>
 </template>
