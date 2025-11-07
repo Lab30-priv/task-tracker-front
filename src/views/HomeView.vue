@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import ProjectCard from '../components/ProjectCard.vue';
 import { getUserProjects, type TaskWithNamesProjet, type ProjectWithCountsRole, getUserTasks } from '../api/user';
 import { store } from '../storage';
@@ -12,6 +12,8 @@ import EllipsisMenu from '../components/EllipsisMenu.vue';
 import { deleteTask } from '../api/tasks';
 import { useTasksStore } from '../storage/tasks';
 import { useRouter } from 'vue-router';
+import Switch from '../components/Switch.vue';
+
 
 const tasks = useTasksStore();
 const projects = ref<ProjectWithCountsRole[]>();
@@ -93,12 +95,32 @@ function generateTaskOptions(task: TaskWithNamesProjet) {
   )
   return options
 }
+
+const showDone = ref(false);
+const showArchived = ref(false);
+
+watch(
+  [showDone, showArchived], // Array of refs to watch
+  ([newShowDone, newShowArchived]) => {
+    console.log(newShowDone, newShowArchived);
+    tasks.showDone = newShowDone;
+    tasks.showArchived = newShowArchived;
+    console.log(tasks.showArchived);
+    tasks.fetchTasks(store.id);
+  }
+);
 </script>
 
 <template>
   <ModalTask v-model="activeTaskModal" :task="selectedTask!" :mode="modeTaskModal!" />
   <template v-if="tasks.tasks">
     <h3 class="title">Tasks</h3>
+    <div class="flex-vc">
+      <Switch v-model="showDone"/> <span>Show done</span>
+    </div>
+    <div class="flex-vc">
+      <Switch v-model="showArchived"/> <span>Show from archived projects</span>
+    </div>
     <table class="table is-fullwidth is-bordered tasks-table">
       <thead>
         <tr>

@@ -70,9 +70,9 @@ export interface TaskWithNamesProjet extends TaskWithNames {
   short_name: string,
   internal_number: string
 }
-export async function getUserTasks(user_id: number): APICallResult<TaskWithNamesProjet[]> {
+export async function getUserTasks(user_id: number, show_done?: boolean, show_archived?: boolean): APICallResult<TaskWithNamesProjet[]> {
   try {
-    const response = await api.get(`/tasks/user/${user_id}`);
+    const response = await api.get(`/tasks/user/${user_id}`, {params: {show_done, show_archived}});
     return { status: "OK", res: response.data }
   } catch (error) {
     return handleError(error)

@@ -5,9 +5,12 @@ import { getProjectInfo } from '../api/projects';
 import { getUserTasks, type TaskWithNamesProjet } from '../api/user';
 
 
-export const useTasksStore = defineStore('project', () => {
+export const useTasksStore = defineStore('tasks', () => {
   const tasks = ref<TaskWithNames[] | TaskWithNamesProjet[]>([]);
   const tasksType = ref<"project" | "user">();
+
+  const showDone = ref(false);
+  const showArchived = ref(false);
 
   function fetchTasks(id: number) {
     if(tasksType.value === "project"){
@@ -17,7 +20,7 @@ export const useTasksStore = defineStore('project', () => {
         }
       })
     } else if(tasksType.value === "user"){
-      getUserTasks(id).then(response => {
+      getUserTasks(id, showDone.value, showArchived.value).then(response => {
         if(response.status === "OK"){
           tasks.value = response.res;
         }
@@ -25,5 +28,5 @@ export const useTasksStore = defineStore('project', () => {
     }
   }
 
-  return { tasks, tasksType, fetchTasks }
+  return { tasks, tasksType, showDone, showArchived, fetchTasks }
 })
