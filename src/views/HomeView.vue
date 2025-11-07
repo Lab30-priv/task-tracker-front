@@ -126,6 +126,7 @@ watch(
         <tr>
           <th></th>
           <th>Title</th>
+          <th>Project</th>
           <th>Deadline</th>
         </tr>
       </thead>
@@ -139,9 +140,15 @@ watch(
               <Play v-else-if="task.task_status_id === 1" class="w-1em h-1em" />
             </span>
           </td>
+          
           <td><span
               :class="{ 'has-text-danger': deadlineMissed(task.end_date, dateInt) && task.task_status_id === 1, 'has-text-success': task.task_status_id === 2 }">{{
                 task.title }}</span></td>
+          
+          <td>
+            <RouterLink :to="`/project/${task.project_id}`">{{ task.internal_number }}</RouterLink>
+          </td>
+          
           <td><span
               :class="{ 'has-text-danger': deadlineMissed(task.end_date, dateInt) && task.task_status_id === 1 }">{{
                 (new

@@ -102,7 +102,7 @@ function generateTaskOptions(task: TaskWithNames) {
     <h4 class="title is-4">{{ projectInfo.project.name }}</h4>
 
     <p class="buttons" v-if="projectInfo.role == 1 || projectInfo.role == 2">
-      <RouterLink class="button flex-hc" :to="`/tasks/create/${projectInfo.project.project_id}`">Add Task
+      <RouterLink v-if="projectInfo.project.project_status === 1" class="button flex-hc" :to="`/tasks/create/${projectInfo.project.project_id}`">Add Task
         <Plus class="w-1em h-1em" />
       </RouterLink>
       <RouterLink class="button flex-hc" :to="`/projects/edit/${projectInfo.project.project_id}`"

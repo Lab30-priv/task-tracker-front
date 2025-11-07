@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import { getAllUsers, type User } from '../api/user';
 
 export interface UserAndRole extends User {
@@ -7,6 +7,7 @@ export interface UserAndRole extends User {
 }
 
 const emit = defineEmits<{(e: "setUser", value: UserAndRole): void}>();
+const props = defineProps<{disabled?: boolean}>();
 
 function setUser(){
   if(selectedUser.value){
@@ -54,16 +55,19 @@ function handleFocus() {
   // updateHints();
 }
 
+const disabledLocal = ref<boolean>(props.disabled)
+watch(()=> props.disabled, d => disabledLocal.value = d)
+
 </script>
 <template>
   <div class="block input-with-search" style="position: relative;">
     <div class="field has-addons">
       <div class="control is-expanded">
-        <input class="input" type="text" v-model="inp" @keyup="updateHints" @focus="handleFocus" @blur="handleBlur">
+        <input class="input" type="text" v-model="inp" @keyup="updateHints" @focus="handleFocus" @blur="handleBlur" :disabled="disabledLocal">
       </div>
       <p class="control">
         <span class="select">
-          <select v-model="role">
+          <select v-model="role" :disabled="disabledLocal">
             <option value="0">Viewer</option>
             <option value="1">Contributor</option>
             <option value="2">Manager</option>
@@ -71,7 +75,7 @@ function handleFocus() {
         </span>
       </p>
       <div class="control">
-        <button class="button" :disabled="buttonDisabled" @click="setUser">add</button>
+        <button class="button" :disabled="buttonDisabled || disabledLocal" @click="setUser" style="height: 100%;">add</button>
       </div>
     </div>
     <div class="box hints menu" :style="{ display: showHints ? '' : 'none' }">

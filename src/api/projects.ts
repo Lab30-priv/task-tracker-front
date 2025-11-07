@@ -1,4 +1,4 @@
-import api, { type RequestError, handleError } from ".";
+import api, { type APICallResult, type RequestError, handleError } from ".";
 import type { UserAndRole } from "../components/SearchInput.vue";
 import type { TaskWithNames } from "./tasks";
 
@@ -32,9 +32,9 @@ export async function getAllProjects(sort_by?: string, page?: number, limit?: nu
 }
 
 type AddProject = { status: "OK", res: { project_id: number } } | RequestError
-export async function createProject(internal_number: string, name: string, short_name: string, users: UserAndRole[]): Promise<AddProject> {
+export async function createProject(internal_number: string, name: string, short_name: string, users: UserAndRole[], project_id?: number): Promise<AddProject> {
   try {
-    const response = await api.post("/projects", { name, short_name, internal_number, members: users })
+    const response = await api.post("/projects", { name, short_name, internal_number, members: users, project_id })
     return {
       status: "OK",
       res: response.data
@@ -58,6 +58,30 @@ export type ProjectInfo = {
 export async function getProjectInfo(project_id: number): Promise<{ status: "OK", res: ProjectInfo } | RequestError> {
   try {
     const response = await api.get(`/projects/${project_id}`)
+    return {
+      status: "OK",
+      res: response.data
+    }
+  } catch (error) {
+    return handleError(error)
+  }
+}
+
+export async function archive(project_id:number): APICallResult<{ project_id: number }> {
+  try {
+    const response = await api.post(`/projects/${project_id}/archive`)
+    return {
+      status: "OK",
+      res: response.data
+    }
+  } catch (error) {
+    return handleError(error)
+  }
+}
+
+export async function unarchive(project_id:number): APICallResult<{ project_id: number }> {
+  try {
+    const response = await api.post(`/projects/${project_id}/unarchive`)
     return {
       status: "OK",
       res: response.data
