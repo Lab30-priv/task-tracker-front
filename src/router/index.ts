@@ -8,10 +8,12 @@ import ProjectView from '../views/ProjectView.vue'
 import CreateProject from '../views/CreateProject.vue'
 import CreateTask from '../views/CreateTask.vue'
 import UserView from '../views/UserView.vue'
+import AdminLoginView from '../views/AdminLoginView.vue'
 
 const routes = [
   { path: '/', component: HomeView },
   { path: '/login', component: LoginView, meta: { layout: "login", dontRequiresAuth: true } },
+  { path: '/admin-login', component: AdminLoginView, meta: { layout: "login", dontRequiresAuth: true } },
   { path: '/profile', component: ProfileView },
   { path: '/projects', component: ProjectsView },
   { path: '/project/:id', component: ProjectView },
