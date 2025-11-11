@@ -9,6 +9,7 @@ import { deleteTask, type TaskWithNames } from '../api/tasks';
 import { deadlineMissed } from '../utils';
 import { useTasksStore } from '../storage/tasks';
 import { toast } from 'vue3-toastify';
+import { store } from '../storage';
 
 const tasks = useTasksStore();
 
@@ -59,35 +60,39 @@ function generateTaskOptions(task: TaskWithNames) {
         icon: FileText
       })
     }
-    options.push({
-      text: 'Edit Report',
-      action: () => { selectedTask.value = task; modeTaskModal.value = 'edit-report'; activeTaskModal.value = true },
-      icon: FilePen
-    })
+    if(task.author_id === store.id || task.performer_id === store.id || projectInfo.value?.role === 2){
+      options.push({
+        text: 'Edit Report',
+        action: () => { selectedTask.value = task; modeTaskModal.value = 'edit-report'; activeTaskModal.value = true },
+        icon: FilePen
+      })
+    }
   }
-  if (task.task_status_id === 1) {
+  if (task.task_status_id === 1 && (task.author_id === store.id || task.performer_id === store.id || projectInfo.value?.role === 2)) {
     options.push({
       text: 'Complite',
       action: () => { activeTaskModal.value = true; selectedTask.value = task; modeTaskModal.value = 'edit-report' },
       icon: CheckCheck
     })
   }
-  options.push(
-    { text: 'Edit', action: () => { router.push(`/tasks/edit/${task.task_id}`) }, icon: Pencil },
-    {
-      text: 'Delete',
-      action: () => { 
-        deleteTask(task.task_id).then(response => {
-          if(response.status === "error"){
-            toast(response.res.error);
-          } else if (response.status === "OK"){
-            tasks.fetchTasks(projectInfo.value!.project.project_id);
-          }
-        })
+  if(projectInfo.value?.role === 2 || task.author_id === store.id){
+    options.push(
+      { text: 'Edit', action: () => { router.push(`/tasks/edit/${task.task_id}`) }, icon: Pencil },
+      {
+        text: 'Delete',
+        action: () => { 
+          deleteTask(task.task_id).then(response => {
+            if(response.status === "error"){
+              toast(response.res.error);
+            } else if (response.status === "OK"){
+              tasks.fetchTasks(projectInfo.value!.project.project_id);
+            }
+          })
+        },
+        icon: Trash
       },
-      icon: Trash
-    },
-  )
+    )
+  }
   return options
 }
 </script>
