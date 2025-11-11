@@ -65,12 +65,13 @@ export async function getUserProjects(
   }
 }
 
-export interface TaskWithNamesProjet extends TaskWithNames {
+export interface TaskWithNamesProjetRole extends TaskWithNames {
   project_id: number,
   short_name: string,
-  internal_number: string
+  internal_number: string,
+  role_id: 0 | 1 | 2,
 }
-export async function getUserTasks(user_id: number, show_done?: boolean, show_archived?: boolean): APICallResult<TaskWithNamesProjet[]> {
+export async function getUserTasks(user_id: number, show_done?: boolean, show_archived?: boolean): APICallResult<TaskWithNamesProjetRole[]> {
   try {
     const response = await api.get(`/tasks/user/${user_id}`, {params: {show_done, show_archived}});
     return { status: "OK", res: response.data }

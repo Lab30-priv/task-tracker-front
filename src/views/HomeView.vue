@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue';
 import ProjectCard from '../components/ProjectCard.vue';
-import { getUserProjects, type TaskWithNamesProjet, type ProjectWithCountsRole, getUserTasks } from '../api/user';
+import { getUserProjects, type TaskWithNamesProjetRole, type ProjectWithCountsRole, getUserTasks } from '../api/user';
 import { store } from '../storage';
 import { deadlineMissed } from '../utils';
 import { CheckCheck, FilePen, FileText, Pencil, TableOfContents, Trash, Check, ClockAlert, Play } from 'lucide-vue-next';
@@ -32,16 +32,17 @@ onMounted(() => {
 
   getUserTasks(store.id).then(response => {
     if (response.status === "OK") {
+      console.log(response.res)
       tasks.$patch({tasks: response.res});
     }
   })
 })
 
-const selectedTask = ref<TaskWithNamesProjet>();
+const selectedTask = ref<TaskWithNamesProjetRole>();
 const activeTaskModal = ref(false);
 const modeTaskModal = ref<ModeTaskModal>();
 
-function generateTaskOptions(task: TaskWithNamesProjet) {
+function generateTaskOptions(task: TaskWithNamesProjetRole) {
   const options: EllipsisOption[] = [
     {
       text: 'Details',
@@ -77,22 +78,24 @@ function generateTaskOptions(task: TaskWithNamesProjet) {
       icon: CheckCheck
     })
   }
-  options.push(
-    { text: 'Edit', action: () => { router.push(`/tasks/edit/${task.task_id}`) }, icon: Pencil },
-    {
-      text: 'Delete',
-      action: () => { 
-        deleteTask(task.task_id).then(response => {
-          if(response.status === "error"){
-            alert(response.res.error);
-          } else if(response.status === "OK"){
-            tasks.fetchTasks(store.id);
-          }
-        })
+  if(task.role_id === 2 || task.author_id == store.id){
+    options.push(
+      { text: 'Edit', action: () => { router.push(`/tasks/edit/${task.task_id}`) }, icon: Pencil },
+      {
+        text: 'Delete',
+        action: () => { 
+          deleteTask(task.task_id).then(response => {
+            if(response.status === "error"){
+              alert(response.res.error);
+            } else if(response.status === "OK"){
+              tasks.fetchTasks(store.id);
+            }
+          })
+        },
+        icon: Trash
       },
-      icon: Trash
-    },
-  )
+    )
+  }
   return options
 }
 
@@ -131,7 +134,7 @@ watch(
         </tr>
       </thead>
       <tbody>
-        <tr v-for="task in tasks.tasks as TaskWithNamesProjet[]">
+        <tr v-for="task in tasks.tasks as TaskWithNamesProjetRole[]">
           <td>
             <span class="flex-vc">
               <Check v-if="task.task_status_id === 2" class="w-1em h-1em" />
