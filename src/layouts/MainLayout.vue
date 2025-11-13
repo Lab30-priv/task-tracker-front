@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CircleUser, Library, Layers } from 'lucide-vue-next';
+import { CircleUser, Library, Layers, Users } from 'lucide-vue-next';
 import { store } from '../storage';
 
 const localId = localStorage.getItem("id");
@@ -21,14 +21,18 @@ if(!store.id || !store.token){
 
 </script>
 <template>
-  <div class="main-container">
+  <div v-if="store.id === 65535" class="admin-notion is-size-7 has-text-weight-bold has-text-centered has-background-danger">You are authed as admin</div>
+  <div class="main-container" :class="{'is-admin': store.id === 65535}">
     <aside class="menu">
       <ul class="menu-list">
-        <li>
+        <li v-if="store.id !== 65535">
           <RouterLink to="/" :class="{ 'is-active': $route.path === '/' }" class="flex-vc"><Library class="w-1em h-1em"/> Home</RouterLink>
         </li>
         <li>
           <RouterLink to="/projects" :class="{ 'is-active': $route.path === '/projects' }" class="flex-vc"><Layers class="w-1em h-1em"/> Projects</RouterLink>
+        </li>
+        <li v-if="store.id === 65535">
+          <RouterLink to="/users" :class="{ 'is-active': $route.path === '/users' }" class="flex-vc"><Users class="w-1em h-1em"/> Users</RouterLink>
         </li>
       </ul>
       <ul class="menu-list">
@@ -48,14 +52,17 @@ if(!store.id || !store.token){
 
 <style lang="css" scoped>
 aside {
-  height: 100vh;
+  height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 main{
-  max-height: 100vh;
+  max-height: 100%;
   overflow-y: auto;
   padding: 1em;
+}
+.admin-notion{
+  color: hsl(var(--bulma-danger-h), var(--bulma-danger-s), 97%);
 }
 </style>

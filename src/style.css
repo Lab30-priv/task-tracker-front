@@ -22,9 +22,18 @@ html {
   overflow-y: hidden;
 }
 
+#app{
+  height: 100vh;
+}
+
 .main-container {
+  height: 100%;
   display: grid;
   grid-template-columns: auto 1fr;
+}
+
+.is-admin.main-container{
+  height: calc(100% - var(--bulma-body-line-height) * 0.75rem);
 }
 
 .w-1em {
