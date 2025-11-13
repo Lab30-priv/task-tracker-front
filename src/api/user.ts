@@ -108,3 +108,13 @@ export async function adminAuth(password: string, topt: string): APICallResult<{
     return handleError(error)
   }
 }
+
+export async function checkAdminAuth(): Promise<boolean>{
+  try{
+    await api.get('/admin/check_auth');
+    return true
+  } catch (error) {
+    console.log("error");
+    return false
+  }
+}

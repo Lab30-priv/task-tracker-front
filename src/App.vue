@@ -10,25 +10,41 @@ import { useRoute, useRouter } from 'vue-router';
 import LoginLayout from './layouts/LoginLayout.vue';
 import MainLayout from './layouts/MainLayout.vue';
 import { store } from './storage';
-import { info } from './api/user';
+import { checkAdminAuth, info } from './api/user';
 
 const router = useRouter();
+store.id = parseInt(localStorage.getItem("id") || "0")
+store.token = localStorage.getItem("token") || ""
 
-if(!store.id){
+
+// alert(`${store.id} ${store.token}`)
+if (!store.id) {
   store.id = 0;
   store.token = '';
   localStorage.removeItem("id");
   localStorage.removeItem("token");
-} else if(store.token){
-  info(store.id).then(response=>{
-    if(response.status === "error" && response.res.code === 403){
-      store.id = 0;
-      store.token = '';
-      localStorage.removeItem("id");
-      localStorage.removeItem("token");
-      router.push('/login');
-    }
-  })
+} else if (store.token) {
+  if (store.id === 65535) {
+    checkAdminAuth().then(response => {
+      if (!response) {
+        store.id = 0;
+        store.token = '';
+        localStorage.removeItem("id");
+        localStorage.removeItem("token");
+        router.push('/admin-login');
+      }
+    })
+  } else {
+    info(store.id).then(response => {
+      if (response.status === "error" && response.res.code === 403) {
+        store.id = 0;
+        store.token = '';
+        localStorage.removeItem("id");
+        localStorage.removeItem("token");
+        router.push('/login');
+      }
+    })
+  }
 }
 const route = useRoute();
 

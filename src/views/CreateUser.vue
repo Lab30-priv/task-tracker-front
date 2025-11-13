@@ -59,10 +59,10 @@ function submit() {
   </div>
 
   <div class="field">
-    <button class="button is-link" @click="submit" :disabled="!!(firstName && lastName && login && password)">Create User</button>
+    <button class="button is-link" @click="submit" :disabled="!(firstName && lastName && login && password)">Create User</button>
     <p v-if="status === 'is-success'" class="help is-success">
       User have been created.
-      <RouterLink :to="`/user/${message}`">Go to user page</RouterLink>
+      <RouterLink :to="`/users/${message}`">Go to user page</RouterLink>
     </p>
     <p v-if="status === 'is-danger'" class="help is-danger">
       Error: {{ message }}
