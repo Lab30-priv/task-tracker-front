@@ -88,3 +88,23 @@ export async function endAllSessions(): APICallResult<{message: string}>{
     return handleError(error)
   }
 }
+
+export async function createUser(
+  first_name: string, last_name: string, login: string, password: string
+): APICallResult<{user_id: string}>{
+  try{
+    const response = await api.post('/users', {first_name, last_name, login, password});
+    return { status: "OK", res: response.data }
+  } catch (error) {
+    return handleError(error)
+  }
+}
+
+export async function adminAuth(password: string, topt: string): APICallResult<{token: string}>{
+  try{
+    const response = await api.post('/admin-auth', {password, topt});
+    return { status: "OK", res: response.data }
+  } catch (error) {
+    return handleError(error)
+  }
+}

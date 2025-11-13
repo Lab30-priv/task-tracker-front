@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { login } from '../api/user';
+import { adminAuth } from '../api/user';
 import { delay } from '../utils';
 import { store } from '../storage';
 import { useRouter} from 'vue-router';
@@ -16,7 +16,7 @@ const token = ref<string | null>(localStorage.getItem('token'));
 
 onMounted(()=>{
   if(token.value){
-    router.push('/profile')
+    router.push('/users')
   }
 })
 
@@ -25,18 +25,19 @@ async function submit(){
   isLoading.value = true;
   await(delay(300));
 
-  const response = await login(toptInput.value, passwordInput.value);
+  const response = await adminAuth(passwordInput.value, toptInput.value);
   if(response.status === "OK"){
     store.token = response.res.token;
     localStorage.setItem("token", response.res.token);
 
-    store.id = response.res.id;
-    localStorage.setItem("id", String(response.res.id));
+    store.id = 65535;
+    localStorage.setItem("id", String(store.id));
 
     console.log(response.res.token);
 
-    router.push('/');
+    router.push('/users');
   } else {
+    console.log(response.res);
     errorText.value = response.res.error;
   }
   isLoading.value = false;
@@ -60,7 +61,7 @@ async function submit(){
           <div class="field">
             <label class="label">Auth Key</label>
             <div class="control">
-              <input class="input" type="tel" placeholder="XXX XXX" v-model="toptInput">
+              <input class="input" type="tel" placeholder="XXX XXX" v-model="toptInput" @keydown.enter="submit">
             </div>
           </div>
 
