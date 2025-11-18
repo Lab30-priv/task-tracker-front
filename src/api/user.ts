@@ -19,7 +19,7 @@ export interface User {
 
 export async function login(login: string, password: string): Promise<LoginReturn> {
   try {
-    const response = await api.post("/login", { login, password });
+    const response = await api.post("/users/login", { login, password });
     console.log(response);
     return {
       status: "OK",
@@ -82,7 +82,7 @@ export async function getUserTasks(user_id: number, show_done?: boolean, show_ar
 
 export async function endAllSessions(): APICallResult<{message: string}>{
   try{
-    const response = await api.get('/end_all_sessions');
+    const response = await api.get('/users/end_all_sessions');
     return { status: "OK", res: response.data }
   } catch (error) {
     return handleError(error)
@@ -102,7 +102,7 @@ export async function createUser(
 
 export async function adminAuth(password: string, topt: string): APICallResult<{token: string}>{
   try{
-    const response = await api.post('/admin-auth', {password, topt});
+    const response = await api.post('/admin/auth', {password, topt});
     return { status: "OK", res: response.data }
   } catch (error) {
     return handleError(error)
@@ -111,7 +111,7 @@ export async function adminAuth(password: string, topt: string): APICallResult<{
 
 export async function checkAdminAuth(): Promise<boolean>{
   try{
-    await api.get('/admin/check_auth');
+    await api.get('/admin/check');
     return true
   } catch (error) {
     console.log("error");

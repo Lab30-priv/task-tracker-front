@@ -15,7 +15,7 @@ import CreateUser from '../views/CreateUser.vue'
 const routes = [
   { path: '/', component: HomeView },
   { path: '/login', component: LoginView, meta: { layout: "login", dontRequiresAuth: true } },
-  { path: '/admin-login', component: AdminLoginView, meta: { layout: "login", dontRequiresAuth: true } },
+  { path: '/login/admin', component: AdminLoginView, meta: { layout: "login", dontRequiresAuth: true } },
   { path: '/profile', component: ProfileView },
   { path: '/projects', component: ProjectsView },
   { path: '/project/:id', component: ProjectView },

@@ -55,15 +55,17 @@ async function subbmit(){
 const projectStatus = ref(0);
 
 onMounted(()=>{
-  getProjectInfo(id!).then(response =>{
-    if(response.status === "OK" && response.res.role === 2){
-      internalNumber.value = response.res.project.internal_number;
-      name.value = response.res.project.name;
-      shortName.value = response.res.project.short_name;
-      users.value = response.res.users;
-      projectStatus.value = response.res.project.project_status;
-    }
-  })
+  if(id){
+    getProjectInfo(id).then(response =>{
+      if(response.status === "OK" && response.res.role === 2){
+        internalNumber.value = response.res.project.internal_number;
+        name.value = response.res.project.name;
+        shortName.value = response.res.project.short_name;
+        users.value = response.res.users;
+        projectStatus.value = response.res.project.project_status;
+      }
+    })
+  }
 })
 
 function toggleArchive(){

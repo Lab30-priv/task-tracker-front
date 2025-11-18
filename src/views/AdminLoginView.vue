@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { adminAuth } from '../api/user';
+import { adminAuth, checkAdminAuth } from '../api/user';
 import { delay } from '../utils';
 import { store } from '../storage';
 import { useRouter} from 'vue-router';
@@ -16,7 +16,11 @@ const token = ref<string | null>(localStorage.getItem('token'));
 
 onMounted(()=>{
   if(token.value){
-    router.push('/users')
+    checkAdminAuth().then(authed=>{
+      if(authed){
+        router.push('/users')
+      }}
+    )
   }
 })
 
@@ -77,6 +81,7 @@ async function submit(){
       </div>
     </div>
   </div>
+  <div v-else>You are already authed as user. To login as admin deauth first</div>
 </template>
 <style>
 .center-container{

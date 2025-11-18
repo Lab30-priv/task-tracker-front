@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { CircleUser, Library, Layers, Users } from 'lucide-vue-next';
 import { store } from '../storage';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
 
 const localId = localStorage.getItem("id");
 if(localId){
@@ -19,9 +22,16 @@ if(!store.id || !store.token){
   store.token = "";
 }
 
+function endAdminSessionButton(){
+  localStorage.removeItem("token");
+  localStorage.removeItem("id");
+  store.id = 0;
+  store.token = "";
+  router.push('/login');
+}
 </script>
 <template>
-  <div v-if="store.id === 65535" class="admin-notion is-size-7 has-text-weight-bold has-text-centered has-background-danger">You are authed as admin</div>
+  <div v-if="store.id === 65535" class="admin-notion is-size-7 has-text-weight-bold has-text-centered has-background-danger">You are authed as admin. <span class="is-underlined" style="cursor: pointer" @click="endAdminSessionButton">End admin session</span></div>
   <div class="main-container" :class="{'is-admin': store.id === 65535}">
     <aside class="menu">
       <ul class="menu-list">
