@@ -42,9 +42,9 @@ export async function info(id: number): Promise<RequestError | { status: "OK", r
   }
 }
 
-export async function getAllUsers(): Promise<RequestError | { status: "OK"; res: User[]; }> {
+export async function getAllUsers(returnArchived?: boolean): Promise<RequestError | { status: "OK"; res: User[]; }> {
   try {
-    const response = await api.get(`/users`);
+    const response = await api.get(`/users`, {params: {'archived': returnArchived ? 'true' : 'false'}});
     return { status: "OK", res: response.data }
   } catch (error) {
     return handleError(error)
@@ -127,5 +127,23 @@ export async function checkAdminAuth(): Promise<boolean>{
   } catch (error) {
     console.log("error");
     return false
+  }
+}
+
+export async function archiveUser(user_id: number): APICallResult<boolean>{
+  try{
+    const response = await api.post(`/users/archive/${user_id}`);
+    return { status: "OK", res: response.data }
+  } catch (error) {
+    return handleError(error)
+  }
+}
+
+export async function unarchiveUser(user_id: number): APICallResult<boolean>{
+  try{
+    const response = await api.post(`/users/unarchive/${user_id}`);
+    return { status: "OK", res: response.data }
+  } catch (error) {
+    return handleError(error)
   }
 }

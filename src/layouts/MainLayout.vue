@@ -41,11 +41,11 @@ function endAdminSessionButton(){
         <li>
           <RouterLink to="/projects" :class="{ 'is-active': $route.path === '/projects' }" class="flex-vc"><Layers class="w-1em h-1em"/> Projects</RouterLink>
         </li>
-        <li v-if="store.id === 65535">
+        <li>
           <RouterLink to="/users" :class="{ 'is-active': $route.path === '/users' }" class="flex-vc"><Users class="w-1em h-1em"/> Users</RouterLink>
         </li>
       </ul>
-      <ul class="menu-list">
+      <ul class="menu-list" v-if="store.id !== 65535">
         <li v-if="store.id && store.token">
           <RouterLink to="/profile" :class="{ 'is-active': $route.path === '/profile', 'flex-vc': true }"><CircleUser class="w-1em h-1em"/> Profile</RouterLink>
         </li>

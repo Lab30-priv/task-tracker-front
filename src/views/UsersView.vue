@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { getAllUsers, type User } from '../api/user';
-import { ArchiveRestore, Edit } from 'lucide-vue-next';
+import { Edit, Package2 } from 'lucide-vue-next';
+import { store } from '../storage';
 
 const users = ref<User[]>();
 
-getAllUsers().then(responce=>{
+getAllUsers(true).then(responce=>{
   if(responce.status === "OK"){
     users.value = responce.res
   }
@@ -14,7 +15,7 @@ getAllUsers().then(responce=>{
 
 <template>
   <h3 class="title">Users</h3>
-  <p class="buttons">
+  <p class="buttons" v-if="store.id === 65535">
     <RouterLink class="button" to="/users/create">Create user</RouterLink>
   </p>
   <table class="users-table table is-bordered is-fullwidth is-hoverable">
@@ -22,16 +23,19 @@ getAllUsers().then(responce=>{
       <tr>
         <th>Name</th>
         <th>Login</th>
-        <th></th>
+        <th v-if="store.id === 65535"></th>
       </tr>
     </thead>
     <tbody>
-      <tr v-for="user in users">
-        <td>{{ user.last_name }} {{ user.first_name }}</td>
+      <tr v-for="user in users" @click="$router.push(`/users/${user.user_id}`)" class="pointer">
+        <td><div class="flex-hc">
+          <Package2 class="w-1em h-1em" style="margin-bottom: -0.15em;" v-if="user.archived === 1"/>
+          <span>{{ user.last_name }} {{ user.first_name }}</span>
+          </div>
+        </td>
         <td>{{ user.login }}</td>
-        <td>
-          <div class="flex-hc pointer" v-if="user.archived === 1"><ArchiveRestore class="w-1em h-1em"/></div>
-          <div class="flex-hc pointer" @click="(()=> $router.push(`/users/edit/${user.user_id}`))" v-else><Edit class="w-1em h-1em"/></div>
+        <td v-if="store.id === 65535" class="minimized" style="cursor: initial;">
+          <div class="flex-hc pointer" @click="(e)=> {e.stopPropagation(); $router.push(`/users/edit/${user.user_id}`)}"><Edit class="w-1em h-1em"/></div>
         </td>
       </tr>
     </tbody>
@@ -39,9 +43,8 @@ getAllUsers().then(responce=>{
 </template>
 
 <style lang="css" scoped>
-.users-table td:last-child{
+.minimized{
   vertical-align: middle;
   width: 1%;
 }
-
 </style>
