@@ -3,7 +3,6 @@ import { onMounted, ref } from 'vue';
 import { getAllProjects, type ProjectWithCounts } from '../api/projects';
 import { useRouter } from 'vue-router';
 import { Users } from 'lucide-vue-next';
-import ModalCard from '../components/ModalCard.vue';
 
 const router = useRouter();
 
@@ -21,12 +20,8 @@ function openProjectPage(id: number) {
   router.push(`/project/${id}`)
 }
 
-const activeCompliteTaskModal = ref(false);
 </script>
 <template>
-  <ModalCard v-model="activeCompliteTaskModal">
-    <p>Sample modal</p>
-  </ModalCard>
   <h3 class="title">Projects</h3>
   <p class="buttons">
     <RouterLink class="button is-link" to="/projects/create">Create Project</RouterLink>

@@ -56,6 +56,9 @@ html {
   gap: .5em !important;
 }
 
+.pointer{
+  cursor: pointer;
+}
 
 .tasks-table td:first-child,
 .tasks-table td:last-child {
