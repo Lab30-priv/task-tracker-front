@@ -100,6 +100,17 @@ export async function createUser(
   }
 }
 
+export async function editUser(
+  user_id: number, first_name: string, last_name: string, login: string, password: string
+): APICallResult<{user_id: string}>{
+  try{
+    const response = await api.post('/users', {first_name, last_name, login, password, user_id});
+    return { status: "OK", res: response.data }
+  } catch (error) {
+    return handleError(error)
+  }
+}
+
 export async function adminAuth(password: string, topt: string): APICallResult<{token: string}>{
   try{
     const response = await api.post('/admin/auth', {password, topt});

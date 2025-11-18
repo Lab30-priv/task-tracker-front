@@ -26,7 +26,8 @@ const routes = [
   { path: '/tasks/edit/:id', component: CreateTask },
   { path: '/users/:id', component: UserView },
   { path: '/users', component: UsersView },
-  { path: '/users/create', component: CreateUser }
+  { path: '/users/create', component: CreateUser },
+  { path: '/users/edit/:id', component: CreateUser }
 ]
 
 const router = createRouter({

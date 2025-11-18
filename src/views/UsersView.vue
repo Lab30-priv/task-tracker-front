@@ -31,7 +31,7 @@ getAllUsers().then(responce=>{
         <td>{{ user.login }}</td>
         <td>
           <div class="flex-hc pointer" v-if="user.archived === 1"><ArchiveRestore class="w-1em h-1em"/></div>
-          <div class="flex-hc pointer" v-else><Edit class="w-1em h-1em"/></div>
+          <div class="flex-hc pointer" @click="(()=> $router.push(`/users/edit/${user.user_id}`))" v-else><Edit class="w-1em h-1em"/></div>
         </td>
       </tr>
     </tbody>

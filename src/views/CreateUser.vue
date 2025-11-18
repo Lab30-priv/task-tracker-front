@@ -1,7 +1,16 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { createUser } from '../api/user';
-import { RouterLink } from 'vue-router';
+import { onMounted, ref } from 'vue';
+import { createUser, editUser, info, type User } from '../api/user';
+import { RouterLink, useRoute } from 'vue-router';
+import { toast } from 'vue3-toastify';
+
+const route = useRoute();
+const mode: "create" | "edit" = route.path.includes("/edit") ? "edit" : "create";
+let id: number | null = null;
+if(typeof route.params.id === "string"){
+  id = parseInt(route.params.id);
+}
+let userId: number | null = mode === "edit" ? id : null;
 
 const firstName = ref<string>();
 const lastName = ref<string>();
@@ -15,21 +24,52 @@ function submit() {
   message.value = undefined;
 
   if (firstName.value && lastName.value && login.value && password.value) {
-    createUser(firstName.value, lastName.value, login.value, password.value)
-      .then(response=>{
-        if(response.status === "OK"){
-          status.value = 'is-success';
-          message.value = response.res.user_id;
-        } else {
-          status.value = 'is-danger';
-          message.value = response.res.code + ' ' + response.res.error
-        }
-      })
+    if(mode === 'create'){
+      createUser(firstName.value, lastName.value, login.value, password.value)
+        .then(response=>{
+          if(response.status === "OK"){
+            status.value = 'is-success';
+            message.value = response.res.user_id;
+          } else {
+            status.value = 'is-danger';
+            message.value = response.res.code + ' ' + response.res.error
+          }
+        })
+    } else {
+      if(userId){
+        editUser(userId, firstName.value, lastName.value, login.value, password.value)
+          .then(response=>{
+            if(response.status === "OK"){
+              status.value = 'is-success';
+              message.value = response.res.user_id;
+            } else {
+              status.value = 'is-danger';
+              message.value = response.res.code + ' ' + response.res.error
+            }
+          })
+      }
+    }
   }
 }
+
+onMounted(()=>{
+  if(userId){
+    info(userId).then(response => {
+      if(response.status === "OK"){
+        firstName.value = response.res.first_name
+        lastName.value = response.res.last_name
+        login.value = response.res.login
+        password.value = ""
+      } else {
+        toast(`${response.res.code} ${response.res.error}`)
+      }
+    })
+  }
+})
 </script>
 
 <template>
+  <h3 class="title">{{ mode === 'edit' ? 'Edit' : 'Create' }} user</h3>
   <div class="field">
     <label class="label">First Name</label>
     <div class="control">
@@ -59,9 +99,9 @@ function submit() {
   </div>
 
   <div class="field">
-    <button class="button is-link" @click="submit" :disabled="!(firstName && lastName && login && password)">Create User</button>
+    <button class="button is-link" @click="submit" :disabled="!(firstName && lastName && login && password)">{{ mode === 'edit' ? 'Edit' : 'Create' }}</button>
     <p v-if="status === 'is-success'" class="help is-success">
-      User have been created.
+      <span>User have been {{mode === "create" ? "creat" : "edit"}}ed.</span>
       <RouterLink :to="`/users/${message}`">Go to user page</RouterLink>
     </p>
     <p v-if="status === 'is-danger'" class="help is-danger">
