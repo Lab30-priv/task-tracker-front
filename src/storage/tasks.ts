@@ -2,11 +2,11 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { type TaskWithNames } from '../api/tasks'
 import { getProjectInfo } from '../api/projects';
-import { getUserTasks, type TaskWithNamesProjet } from '../api/user';
+import { getUserTasks, type TaskWithNamesProjetRole } from '../api/user';
 
 
 export const useTasksStore = defineStore('tasks', () => {
-  const tasks = ref<TaskWithNames[] | TaskWithNamesProjet[]>([]);
+  const tasks = ref<TaskWithNames[] | TaskWithNamesProjetRole[]>([]);
   const tasksType = ref<"project" | "user">();
 
   const showDone = ref(false);
