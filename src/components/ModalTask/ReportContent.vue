@@ -19,7 +19,7 @@ defineProps<{
 
       <template v-if="task.report_link || task.report_text">
         <p v-if="task.report_link"><a :href="task.report_link" target="_blank" class="is-underlined">Report File</a></p>
-        <p v-if="task.report_text" style="white-space: pre-wrap;" class="is-underlined">{{ task.report_text }}</p>
+        <p v-if="task.report_text" style="white-space: pre-wrap;">{{ task.report_text }}</p>
       </template>
 
     </div>

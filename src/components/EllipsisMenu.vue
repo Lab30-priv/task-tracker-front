@@ -17,15 +17,32 @@ const opened = ref(false);
   <div class="screen-saver" v-if="opened" @click="() => { opened = false }"></div>
   <div class="ellipsis-menu-wrapper" @click="() => { opened = true }">
     <Ellipsis class="w-1em h-1em" />
-    <ul class="ellipsis-menu" v-if="opened">
-      <li v-for="item in props.items" @click="(e) => { e.stopPropagation(); opened = false; item.action() }">
-        <component :is="item.icon" class="w-1em h-1em"></component>
-        {{ item.text }}
-      </li>
-    </ul>
+    <transition name="fade-slide">
+      <ul class="ellipsis-menu" v-if="opened">
+        <li v-for="item in props.items" @click="(e) => { e.stopPropagation(); opened = false; item.action() }">
+          <component :is="item.icon" class="w-1em h-1em"></component>
+          {{ item.text }}
+        </li>
+      </ul>
+    </transition>
   </div>
 </template>
 <style>
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: all var(--bulma-duration) ease-out;
+}
+.fade-slide-enter-from,
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: scale(0.85) translateX(12.5%) translateY(-12.5%)
+}
+.fade-slide-enter-to,
+.fade-slide-leave-from {
+  opacity: 1;
+  transform: scale(1) translateX(0%) translateY(0%)
+}
+
 .ellipsis-menu-wrapper {
   position: relative;
   /* display: flex;
