@@ -55,10 +55,10 @@ export interface ProjectWithCountsRole extends ProjectWithCounts {
   role_id: number
 }
 export async function getUserProjects(
-  user_id: number, sort_by?: string, limit?: number, page?: number
+  user_id: number, show_archived?: boolean, sort_by?: string, limit?: number, page?: number
 ): APICallResult<ProjectWithCountsRole[]> {
   try {
-    const response = await api.get(`/projects/user/${user_id}`, { params: { page, limit, sort_by } });
+    const response = await api.get(`/projects/user/${user_id}`, { params: { page, limit, sort_by, show_archived } });
     return { status: "OK", res: response.data }
   } catch (error) {
     return handleError(error)

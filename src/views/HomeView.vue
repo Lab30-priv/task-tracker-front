@@ -112,6 +112,19 @@ watch(
     tasks.fetchTasks(store.id);
   }
 );
+
+const showArchivedProjects = ref(false);
+watch(
+  showArchivedProjects, // Array of refs to watch
+  (newShowArchived) => {
+    getUserProjects(store.id, newShowArchived).then(response => {
+      if (response.status === "OK") {
+        console.log(response.res)
+        projects.value = response.res;
+      }
+    });
+  }
+);
 </script>
 
 <template>
@@ -165,8 +178,17 @@ watch(
   </template>
   <template v-if="projects">
     <h3 class="title">Projects</h3>
+    <div class="flex-vc block">
+      <Switch v-model="showArchivedProjects"/> <span>Show archived</span>
+    </div>
     <div class="projects-grid">
-      <ProjectCard v-for="project in projects" :project="project" />
+      <template v-for="(project, index) in projects">
+        <div v-if="index === 0" style="display: grid; grid-template-columns: 3rem auto; column-gap: 1rem;">
+          <RouterLink to="/projects/create" class="button"> + </RouterLink>
+          <ProjectCard :project="project" />
+        </div>
+        <ProjectCard :project="project" v-else />
+      </template>
     </div>
   </template>
 </template>
