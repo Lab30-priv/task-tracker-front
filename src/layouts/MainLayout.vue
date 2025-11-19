@@ -67,6 +67,17 @@ aside {
   flex-direction: column;
   justify-content: space-between;
 }
+@media (max-width: 700px){
+  aside {
+    grid-row: 2;
+    flex-direction: row;
+    box-shadow: 0 -0.1em .5em 0.125em hsla(var(--bulma-shadow-h), var(--bulma-shadow-s), var(--bulma-shadow-l), 0.1);
+    z-index: 2;
+  }
+  aside ul{
+    display: flex;
+  }
+}
 main{
   max-height: 100%;
   overflow-y: auto;

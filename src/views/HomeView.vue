@@ -199,7 +199,16 @@ watch(
   gap: 1em;
   grid-template-columns: repeat(3, calc((100% - 2em) / 3));
 }
-
+@media (max-width: 900px){
+  .projects-grid {
+    grid-template-columns: repeat(2, calc((100% - 1em) / 2));
+  }
+}
+@media (max-width: 700px){
+  .projects-grid {
+    grid-template-columns: 100%;
+  }
+}
 .projects-grid>div {
   margin-bottom: 0;
 }

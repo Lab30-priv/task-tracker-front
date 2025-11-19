@@ -156,7 +156,7 @@ function openDeleteModal(){
     <div class="field" style="display: flex; justify-content: space-between;">
       <div class="control" v-if="projectStatus < 2">
         <button class="button is-link" @click="subbmit">{{mode === "create" ? "Create" : "Edit"}}</button>
-        <p class="help has-text-success" v-if="successEdit">The project has been {{mode === "create" ? "create" : "edited"}}. <RouterLink :to="`/project/${projectId}`" class="is-underlined">view</RouterLink></p>
+        <p class="help has-text-success" v-if="successEdit">The project has been {{mode === "create" ? "created" : "edited"}}. <RouterLink :to="`/project/${projectId}`" class="is-underlined">view</RouterLink></p>
       </div>
       <div class="control" v-if="projectStatus > 0">
         <button class="button is-warning" @click="toggleArchive" v-if="mode === 'edit'">{{projectStatus === 2 ? 'Return project from archinve': 'Archive project'}}</button>

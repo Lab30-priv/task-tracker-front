@@ -31,6 +31,12 @@ html {
   display: grid;
   grid-template-columns: auto 1fr;
 }
+@media (max-width: 700px){
+  .main-container {
+    grid-template-columns: unset;
+    grid-template-rows: 1fr auto;
+  }
+}
 
 .is-admin.main-container{
   height: calc(100% - var(--bulma-body-line-height) * 0.75rem);
