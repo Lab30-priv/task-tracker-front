@@ -2,7 +2,7 @@ import axios, { isAxiosError } from "axios";
 import { store } from "../storage";
 
 const api = axios.create({
-  baseURL: 'http://127.0.0.1:5050',
+  baseURL: import.meta.env.VITE_BACKEND_URL,
   timeout: 1000,
 });
 
