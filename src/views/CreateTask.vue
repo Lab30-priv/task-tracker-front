@@ -38,8 +38,12 @@ const succes = ref<boolean>(false);
 
 const forceButtonDisable = ref(false);
 
+const isAdmin = computed(()=>{return store.id === 65535});
+
+const selectedAuthor = ref<UserAndRole>();
+
 onMounted(async () => {
-  window.addEventListener('keydown', handleKeyDown);
+  window.addEventListener('keydown', handleKeyDown); // submit on ctrl + enter
   if(mode === "edit" && id){
     const response = await taskInfo(id)
     if(response.status === "OK"){
@@ -118,12 +122,12 @@ function handleKeyDown(event: KeyboardEvent) {
 }
 
 async function submit() {
-  if(selectedProject.value && selectedPerformer.value && deadlineDate.value && title.value && deadlineDate.value){
+  if(selectedProject.value && selectedPerformer.value && deadlineDate.value && title.value && deadlineDate.value && (selectedAuthor.value || !isAdmin.value)){
     const response = await createTask(
       selectedProject.value.project_id,
       title.value,
       selectedPerformer.value.user_id,
-      task ? task.author_id : store.id,
+      isAdmin.value ? selectedAuthor.value!.user_id : (task ? task.author_id : store.id),
       deadlineDate.value,
       description.value,
       task?.task_id
@@ -177,9 +181,18 @@ onUnmounted(()=>{
       v-model="selectedPerformer"/>
   </div>
 
-  <div class="field">
+  <div class="field" v-if="!isAdmin">
     <label class="label">Author</label>
     <input class="input" type="text" v-model="authorName" disabled>
+  </div>
+  <div class="field" v-else>
+    <label class="label">Author</label>
+    <SearchInputUniversal
+      :items="performers"
+      :main-text-fn="(p)=>{return p.last_name + ' ' + p.first_name}"
+      :sub-text-fn="(p)=>{return p.login}"
+      :search-fn="(p, query)=>{return (p.last_name + ' ' + p.first_name).toLowerCase().includes(query.toLowerCase());}"
+      v-model="selectedAuthor"/>
   </div>
 
   <div class="field">
@@ -189,7 +202,7 @@ onUnmounted(()=>{
   </div>
 
   <div class="field">
-    <button class="button is-link" :disabled="forceButtonDisable || !(!!selectedProject && !!selectedPerformer && !!deadlineDate && !!title)" @click="submit">{{mode === 'create' ? "Add Task" : "Edit task"}}</button>
+    <button class="button is-link" :disabled="forceButtonDisable || !(!!selectedProject && !!selectedPerformer && !!deadlineDate && !!title && !!(selectedAuthor || !isAdmin))" @click="submit">{{mode === 'create' ? "Add Task" : "Edit task"}}</button>
     <p class="has-text-success" v-if="succes">Task has been successfuly {{ mode === 'create' ? "created" : "edited" }} <a @click="$router.go(-1)" class="is-underlined">Return to previous page</a></p>
   </div>
 </template>
