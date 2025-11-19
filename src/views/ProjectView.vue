@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { getProjectInfo, type ProjectInfo } from '../api/projects';
 import { Activity, Check, CheckCheck, ClockAlert, FilePen, FileText, Package2, Pencil, Play, Plus, TableOfContents, Trash } from 'lucide-vue-next';
@@ -10,6 +10,8 @@ import { deadlineMissed } from '../utils';
 import { useTasksStore } from '../storage/tasks';
 import { toast } from 'vue3-toastify';
 import { store } from '../storage';
+
+const isAdmin = computed(()=>store.id == 65535);
 
 const tasks = useTasksStore();
 
@@ -60,7 +62,7 @@ function generateTaskOptions(task: TaskWithNames) {
         icon: FileText
       })
     }
-    if(task.author_id === store.id || task.performer_id === store.id || projectInfo.value?.role === 2){
+    if(task.author_id === store.id || task.performer_id === store.id || projectInfo.value?.role === 2 || isAdmin){
       options.push({
         text: 'Edit Report',
         action: () => { selectedTask.value = task; modeTaskModal.value = 'edit-report'; activeTaskModal.value = true },
@@ -68,14 +70,14 @@ function generateTaskOptions(task: TaskWithNames) {
       })
     }
   }
-  if (task.task_status_id === 1 && (task.author_id === store.id || task.performer_id === store.id || projectInfo.value?.role === 2)) {
+  if (task.task_status_id === 1 && (task.author_id === store.id || task.performer_id === store.id || projectInfo.value?.role === 2 || isAdmin)) {
     options.push({
       text: 'Complite',
       action: () => { activeTaskModal.value = true; selectedTask.value = task; modeTaskModal.value = 'edit-report' },
       icon: CheckCheck
     })
   }
-  if(projectInfo.value?.role === 2 || task.author_id === store.id){
+  if(projectInfo.value?.role === 2 || task.author_id === store.id || isAdmin){
     options.push(
       { text: 'Edit', action: () => { router.push(`/tasks/edit/${task.task_id}`) }, icon: Pencil },
       {
@@ -106,12 +108,12 @@ function generateTaskOptions(task: TaskWithNames) {
     </h3>
     <h4 class="title is-4">{{ projectInfo.project.name }}</h4>
 
-    <p class="buttons" v-if="projectInfo.role == 1 || projectInfo.role == 2">
+    <p class="buttons" v-if="projectInfo.role == 1 || projectInfo.role == 2 || isAdmin">
       <RouterLink v-if="projectInfo.project.project_status === 1" class="button flex-hc" :to="`/tasks/create/${projectInfo.project.project_id}`">Add Task
         <Plus class="w-1em h-1em" />
       </RouterLink>
       <RouterLink class="button flex-hc" :to="`/projects/edit/${projectInfo.project.project_id}`"
-        v-if="projectInfo.role == 2">Edit Project
+        v-if="projectInfo.role == 2 || isAdmin">Edit Project
         <Pencil class="w-1em h-1em" />
       </RouterLink>
     </p>
@@ -119,7 +121,7 @@ function generateTaskOptions(task: TaskWithNames) {
       Creation: {{ new Date(projectInfo.project.creation_date * 1000).toLocaleString() }} <br>
       Last action: {{ new Date(projectInfo.project.last_action_date * 1000).toLocaleString() }}
     </p> -->
-    <div v-if="projectInfo.role == 0 || projectInfo.role == 1 || projectInfo.role == 2">
+    <div v-if="projectInfo.role == 0 || projectInfo.role == 1 || projectInfo.role == 2 || isAdmin">
       <h5 class="title is-5">Tasks</h5>
       <table class="table is-fullwidth is-bordered tasks-table">
         <thead>
@@ -154,25 +156,27 @@ function generateTaskOptions(task: TaskWithNames) {
         </tbody>
       </table>
 
-      <h5 class="title is-5">Team</h5>
-      <table class="table is-fullwidth is-bordered">
-        <thead>
-          <tr>
-            <th>
-              Name
-            </th>
-            <th>
-              Role
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="user in projectInfo.users">
-            <td>{{ user.last_name }} {{ user.first_name }}</td>
-            <td>{{ roleNames[user.role_id] }}</td>
-          </tr>
-        </tbody>
-      </table>
+      <template v-if="projectInfo && projectInfo.role !== -1">
+        <h5 class="title is-5">Team</h5>
+        <table class="table is-fullwidth is-bordered">
+          <thead>
+            <tr>
+              <th>
+                Name
+              </th>
+              <th>
+                Role
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="user in projectInfo.users">
+              <td>{{ user.last_name }} {{ user.first_name }}</td>
+              <td>{{ roleNames[user.role_id] }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </template>
     </div>
   </div>
 
