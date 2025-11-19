@@ -2,9 +2,12 @@
 import { computed, onMounted, ref } from 'vue';
 import SearchInput, {type UserAndRole} from '../components/SearchInput.vue';
 import { Trash } from 'lucide-vue-next';
-import { archive, createProject, getProjectInfo, unarchive } from '../api/projects';
+import { archive, createProject, deleteProject, getProjectInfo, unarchive } from '../api/projects';
 import { toast } from 'vue3-toastify';
 import { useRoute } from 'vue-router';
+import { store } from '../storage';
+import ModalCard from '../components/ModalCard.vue';
+
 
 const projectId = ref<number>();
 
@@ -15,7 +18,7 @@ if(typeof route.params.id === "string"){
   id = parseInt(route.params.id);
   projectId.value = id;
 }
-
+const isAdmin = computed(()=>store.id == 65535);
 
 const users = ref<UserAndRole[]>([]);
 const roleNames = ["Viewer", "Contributor", "Manager"];
@@ -86,9 +89,22 @@ function toggleArchive(){
     })
   }
 }
+
+const isDeleteModalOpen = ref(false);
+function openDeleteModal(){
+  isDeleteModalOpen.value = true;
+}
 </script>
 
 <template>
+  <ModalCard
+    v-model="isDeleteModalOpen"
+    title="Delete project"
+    :text="`This action will delete project '${internalNumber} ${name}' and all related tasks. This action can't be undone`"
+    confirm-text="Delete"
+    :confirm-action="async ()=>{if(projectId){deleteProject(projectId).then(res=>{if(res){$router.push('/projects')}})}}"
+    style-class="is-danger"
+  />
   <h3 class="title">{{mode === "create" ? "Create" : "Edit"}} project</h3>
   <div>
     <div class="field">
@@ -144,6 +160,7 @@ function toggleArchive(){
       </div>
       <div class="control" v-if="projectStatus > 0">
         <button class="button is-warning" @click="toggleArchive" v-if="mode === 'edit'">{{projectStatus === 2 ? 'Return project from archinve': 'Archive project'}}</button>
+        <button class="button is-danger" @click="openDeleteModal" v-if="mode === 'edit' && isAdmin">Delete project</button>
       </div>
     </div>
   </div>

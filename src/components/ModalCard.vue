@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
 
-const props = defineProps({
-  modelValue: Boolean,
-});
+const props = defineProps<{modelValue: boolean, title: string, text: string, confirmText: string, confirmAction: ()=>Promise<any>, styleClass: 'is-link' | '' | 'is-danger'}>();
 
 const emit = defineEmits(['update:modelValue']);
 
@@ -24,16 +22,16 @@ const close = () => {
     <div class="modal-background" @click.self="close"></div>
     <div class="modal-card">
       <header class="modal-card-head">
-        <p class="modal-card-title">Modal title</p>
-        <button class="delete" aria-label="close"></button>
+        <p class="modal-card-title">{{ title }}</p>
+        <button class="delete" aria-label="close" @click="close"></button>
       </header>
       <section class="modal-card-body">
-        <slot></slot>
+        {{ text }}
       </section>
       <footer class="modal-card-foot">
         <div class="buttons">
-          <button class="button is-success">Save changes</button>
-          <button class="button">Cancel</button>
+          <button class="button is-link" @click="()=>{confirmAction().then(close)}" :class="[styleClass]">{{ confirmText }}</button>
+          <button class="button" @click="close">Keep project</button>
         </div>
       </footer>
     </div>

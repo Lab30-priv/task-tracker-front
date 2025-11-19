@@ -57,7 +57,7 @@ export type ProjectInfo = {
 
 export async function getProjectInfo(project_id: number): Promise<{ status: "OK", res: ProjectInfo } | RequestError> {
   try {
-    const response = await api.get(`/projects/${project_id}`)
+    const response = await api.get(`/projects/${project_id}`);
     return {
       status: "OK",
       res: response.data
@@ -88,5 +88,14 @@ export async function unarchive(project_id:number): APICallResult<{ project_id: 
     }
   } catch (error) {
     return handleError(error)
+  }
+}
+
+export async function deleteProject(project_id: number) {
+  try {
+    await api.delete(`/projects/${project_id}`)
+    return true
+  } catch (error) {
+    return false
   }
 }
