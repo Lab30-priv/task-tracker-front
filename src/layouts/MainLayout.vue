@@ -36,21 +36,21 @@ function endAdminSessionButton(){
     <aside class="menu">
       <ul class="menu-list">
         <li v-if="store.id !== 65535">
-          <RouterLink to="/" :class="{ 'is-active': $route.path === '/' }" class="flex-vc"><Library class="w-1em h-1em"/> Home</RouterLink>
+          <RouterLink to="/" :class="{ 'is-active': $route.path === '/' }" class="flex-vc"><Library class="w-1em h-1em"/> <span>Home</span></RouterLink>
         </li>
         <li>
-          <RouterLink to="/projects" :class="{ 'is-active': $route.path === '/projects' }" class="flex-vc"><Layers class="w-1em h-1em"/> Projects</RouterLink>
+          <RouterLink to="/projects" :class="{ 'is-active': $route.path === '/projects' }" class="flex-vc"><Layers class="w-1em h-1em"/><span>Projects</span></RouterLink>
         </li>
         <li>
-          <RouterLink to="/users" :class="{ 'is-active': $route.path === '/users' }" class="flex-vc"><Users class="w-1em h-1em"/> Users</RouterLink>
+          <RouterLink to="/users" :class="{ 'is-active': $route.path === '/users' }" class="flex-vc"><Users class="w-1em h-1em"/><span>Users</span></RouterLink>
         </li>
       </ul>
       <ul class="menu-list" v-if="store.id !== 65535">
         <li v-if="store.id && store.token">
-          <RouterLink to="/profile" :class="{ 'is-active': $route.path === '/profile', 'flex-vc': true }"><CircleUser class="w-1em h-1em"/> Profile</RouterLink>
+          <RouterLink to="/profile" :class="{ 'is-active': $route.path === '/profile', 'flex-vc': true }"><CircleUser class="w-1em h-1em"/><span>Profile</span></RouterLink>
         </li>
         <li v-else>
-          <RouterLink to="/login" :class="{ 'is-active': $route.path === '/login', 'flex-vc': true }"><CircleUser class="w-1em h-1em"/> Login</RouterLink>
+          <RouterLink to="/login" :class="{ 'is-active': $route.path === '/login', 'flex-vc': true }"><CircleUser class="w-1em h-1em"/><span>Login</span></RouterLink>
         </li>
       </ul>
     </aside>
@@ -73,9 +73,13 @@ aside {
     flex-direction: row;
     box-shadow: 0 -0.1em .5em 0.125em hsla(var(--bulma-shadow-h), var(--bulma-shadow-s), var(--bulma-shadow-l), 0.1);
     z-index: 2;
+    font-size: 1.2em;
   }
   aside ul{
     display: flex;
+  }
+  aside ul li span{
+    display: none;
   }
 }
 main{

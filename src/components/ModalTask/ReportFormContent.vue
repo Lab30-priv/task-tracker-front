@@ -64,7 +64,7 @@ async function revoke() {
 </script>
 <template>
   <header class="modal-card-head">
-    <p class="modal-card-title">Complite task</p>
+    <p class="modal-card-title">Complete task</p>
     <button class="delete" aria-label="close" @click.self="close"></button>
   </header>
   <section class="modal-card-body">

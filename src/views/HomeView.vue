@@ -73,7 +73,7 @@ function generateTaskOptions(task: TaskWithNamesProjetRole) {
   }
   if (task.task_status_id === 1) {
     options.push({
-      text: 'Complite',
+      text: 'Complete',
       action: () => { activeTaskModal.value = true; selectedTask.value = task; modeTaskModal.value = 'edit-report' },
       icon: CheckCheck
     })

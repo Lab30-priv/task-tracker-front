@@ -72,7 +72,7 @@ function generateTaskOptions(task: TaskWithNames) {
   }
   if (task.task_status_id === 1 && (task.author_id === store.id || task.performer_id === store.id || projectInfo.value?.role === 2 || isAdmin)) {
     options.push({
-      text: 'Complite',
+      text: 'Complete',
       action: () => { activeTaskModal.value = true; selectedTask.value = task; modeTaskModal.value = 'edit-report' },
       icon: CheckCheck
     })
