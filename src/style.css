@@ -11,6 +11,19 @@
   --bulma-text-s: 36%;
   --bulma-text-l: 10%;
 }
+:root[data-theme="dark"]{
+  --bulma-scheme-h: 210deg;
+  --bulma-scheme-s: 3%;
+  --bulma-scheme-main-l: 13%;
+
+  --bulma-link-h: 210deg;
+  --bulma-link-s: 34%;
+  --bulma-link-l: 52%;
+
+  --bulma-text-h: 220deg;
+  --bulma-text-s: 2%;
+  --bulma-text-l: 68%;
+}
 .button.is-danger{
   --bulma-button-color-l: 97%;
 }
