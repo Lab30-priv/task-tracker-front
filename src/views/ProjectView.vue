@@ -123,38 +123,40 @@ function generateTaskOptions(task: TaskWithNames) {
     </p> -->
     <div v-if="projectInfo.role == 0 || projectInfo.role == 1 || projectInfo.role == 2 || isAdmin">
       <h5 class="title is-5">Tasks</h5>
-      <table class="table is-fullwidth is-bordered tasks-table">
-        <thead>
-          <tr>
-            <th></th>
-            <th>Title</th>
-            <th>Performer</th>
-            <th>Deadline</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="task in tasks.tasks">
-            <td>
-              <span class="flex-vc">
-                <Check v-if="task.task_status_id === 2" class="w-1em h-1em" />
-                <ClockAlert v-if="task.task_status_id === 1 && deadlineMissed(task.end_date, dateInt)" class="w-1em h-1em" />
-                <Play v-else-if="task.task_status_id === 1" class="w-1em h-1em" />
-              </span>
-            </td>
-            <td><span
-                :class="{ 'has-text-danger': deadlineMissed(task.end_date, dateInt) && task.task_status_id === 1, 'has-text-success': task.task_status_id === 2 }">{{
-                  task.title }}</span></td>
-            <td>
-              <RouterLink :to="`/users/${task.performer_id}`">{{ task.performer_name }}</RouterLink>
-            </td>
-            <td><span :class="{ 'has-text-danger': deadlineMissed(task.end_date, dateInt) && task.task_status_id === 1 }">{{ (new
-              Date(task.end_date * 1000)).toLocaleDateString() }}</span></td>
-            <td>
-              <EllipsisMenu :items="generateTaskOptions(task)" />
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="block" style="max-width: 100%; overflow: auto;">
+        <table class="table is-fullwidth is-bordered tasks-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Title</th>
+              <th>Performer</th>
+              <th>Deadline</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="task in tasks.tasks">
+              <td>
+                <span class="flex-vc">
+                  <Check v-if="task.task_status_id === 2" class="w-1em h-1em" />
+                  <ClockAlert v-if="task.task_status_id === 1 && deadlineMissed(task.end_date, dateInt)" class="w-1em h-1em" />
+                  <Play v-else-if="task.task_status_id === 1" class="w-1em h-1em" />
+                </span>
+              </td>
+              <td><span
+                  :class="{ 'has-text-danger': deadlineMissed(task.end_date, dateInt) && task.task_status_id === 1, 'has-text-success': task.task_status_id === 2 }">{{
+                    task.title }}</span></td>
+              <td>
+                <RouterLink :to="`/users/${task.performer_id}`">{{ task.performer_name }}</RouterLink>
+              </td>
+              <td><span :class="{ 'has-text-danger': deadlineMissed(task.end_date, dateInt) && task.task_status_id === 1 }">{{ (new
+                Date(task.end_date * 1000)).toLocaleDateString() }}</span></td>
+              <td>
+                <EllipsisMenu :items="generateTaskOptions(task)" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <template v-if="projectInfo && projectInfo.role !== -1">
         <h5 class="title is-5">Team</h5>
