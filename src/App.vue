@@ -12,6 +12,10 @@ import MainLayout from './layouts/MainLayout.vue';
 import { store } from './storage';
 import { checkAdminAuth, info } from './api/user';
 
+if (window.matchMedia("(prefers-color-scheme: dark)").matches){
+  document.documentElement.setAttribute('data-theme', 'dark')
+}
+
 const router = useRouter();
 store.id = parseInt(localStorage.getItem("id") || "0")
 store.token = localStorage.getItem("token") || ""
