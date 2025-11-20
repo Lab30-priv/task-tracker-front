@@ -20,7 +20,7 @@ export interface User {
 export async function login(login: string, password: string): Promise<LoginReturn> {
   try {
     const response = await api.post("/users/login", { login, password });
-    console.log(response);
+    // console.log(response);
     return {
       status: "OK",
       res: {
@@ -125,7 +125,7 @@ export async function checkAdminAuth(): Promise<boolean>{
     await api.get('/admin/check');
     return true
   } catch (error) {
-    console.log("error");
+    // console.log("error");
     return false
   }
 }

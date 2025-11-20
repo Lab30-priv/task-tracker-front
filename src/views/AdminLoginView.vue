@@ -37,11 +37,11 @@ async function submit(){
     store.id = 65535;
     localStorage.setItem("id", String(store.id));
 
-    console.log(response.res.token);
+    // console.log(response.res.token);
 
     router.push('/users');
   } else {
-    console.log(response.res);
+    // console.log(response.res);
     errorText.value = response.res.error;
   }
   isLoading.value = false;
