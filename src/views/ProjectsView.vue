@@ -13,7 +13,7 @@ onMounted(async () => {
   if (response.status === "OK") {
     projects.value = response.res
   }
-  console.log(response)
+  // console.log(response)
 })
 
 function openProjectPage(id: number) {

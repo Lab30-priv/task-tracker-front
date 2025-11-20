@@ -62,7 +62,7 @@ function generateTaskOptions(task: TaskWithNames) {
         icon: FileText
       })
     }
-    if(task.author_id === store.id || task.performer_id === store.id || projectInfo.value?.role === 2 || isAdmin){
+    if(task.author_id === store.id || task.performer_id === store.id || projectInfo.value?.role === 2 || isAdmin.value){
       options.push({
         text: 'Edit Report',
         action: () => { selectedTask.value = task; modeTaskModal.value = 'edit-report'; activeTaskModal.value = true },
@@ -70,14 +70,14 @@ function generateTaskOptions(task: TaskWithNames) {
       })
     }
   }
-  if (task.task_status_id === 1 && (task.author_id === store.id || task.performer_id === store.id || projectInfo.value?.role === 2 || isAdmin)) {
+  if (task.task_status_id === 1 && (task.author_id === store.id || task.performer_id === store.id || projectInfo.value?.role === 2 || isAdmin.value)) {
     options.push({
       text: 'Complete',
       action: () => { activeTaskModal.value = true; selectedTask.value = task; modeTaskModal.value = 'edit-report' },
       icon: CheckCheck
     })
   }
-  if(projectInfo.value?.role === 2 || task.author_id === store.id || isAdmin){
+  if(projectInfo.value?.role === 2 || task.author_id === store.id || isAdmin.value){
     options.push(
       { text: 'Edit', action: () => { router.push(`/tasks/edit/${task.task_id}`) }, icon: Pencil },
       {

@@ -32,7 +32,7 @@ onMounted(() => {
 
   getUserTasks(store.id).then(response => {
     if (response.status === "OK") {
-      console.log(response.res)
+      // console.log(response.res)
       tasks.$patch({tasks: response.res});
     }
   })
@@ -105,10 +105,10 @@ const showArchived = ref(false);
 watch(
   [showDone, showArchived], // Array of refs to watch
   ([newShowDone, newShowArchived]) => {
-    console.log(newShowDone, newShowArchived);
+    // console.log(newShowDone, newShowArchived);
     tasks.showDone = newShowDone;
     tasks.showArchived = newShowArchived;
-    console.log(tasks.showArchived);
+    // console.log(tasks.showArchived);
     tasks.fetchTasks(store.id);
   }
 );
@@ -119,7 +119,7 @@ watch(
   (newShowArchived) => {
     getUserProjects(store.id, newShowArchived).then(response => {
       if (response.status === "OK") {
-        console.log(response.res)
+        // console.log(response.res)
         projects.value = response.res;
       }
     });

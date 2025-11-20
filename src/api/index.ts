@@ -27,7 +27,7 @@ export type RequestError = {
 export type APICallResult<T> = Promise<RequestError | { status: "OK", res: T }>;
 
 export function handleError(error: any): RequestError {
-  console.log("my", error);
+  console.log("network error", error);
   if (isAxiosError(error)) {
     if(error.response){
       return {

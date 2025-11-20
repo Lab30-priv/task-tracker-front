@@ -33,7 +33,7 @@ async function submit(){
     store.id = response.res.id;
     localStorage.setItem("id", String(response.res.id));
 
-    console.log(response.res.token);
+    // console.log(response.res.token);
 
     router.push('/');
   } else {
