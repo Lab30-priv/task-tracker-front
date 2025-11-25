@@ -59,7 +59,7 @@ async function submit(){
           <div class="field">
             <label class="label">Password</label>
             <div class="control">
-              <input class="input" type="password" placeholder="password" v-model="passwordInput">
+              <input class="input" type="password" placeholder="password" v-model="passwordInput" @keydown.enter="submit">
             </div>
           </div>
 

@@ -3,7 +3,7 @@ import { store } from "../storage";
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_BACKEND_URL,
-  timeout: 1000,
+  timeout: 5000,
 });
 
 api.interceptors.request.use((config) => {
