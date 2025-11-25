@@ -12,10 +12,13 @@ const props = defineProps<{
 }>()
 
 const opened = ref(false);
+
+const emw = ref<HTMLDivElement>();
+
 </script>
 <template>
   <div class="screen-saver" v-if="opened" @click="() => { opened = false }"></div>
-  <div class="ellipsis-menu-wrapper" @click="() => { opened = true }">
+  <div class="ellipsis-menu-wrapper" @click="() => { opened = true; if(emw){emw.style.cssText = `--dropdown-y: ${emw.getBoundingClientRect().y + emw.getBoundingClientRect().height}px; --dropdown-x: ${emw.getBoundingClientRect().x + emw.getBoundingClientRect().width / 2}px`}}" ref="emw">
     <Ellipsis class="w-1em h-1em" />
     <transition name="fade-slide">
       <ul class="ellipsis-menu" v-if="opened">
@@ -35,12 +38,12 @@ const opened = ref(false);
 .fade-slide-enter-from,
 .fade-slide-leave-to {
   opacity: 0;
-  transform: scale(0.85) translateX(12.5%) translateY(-12.5%)
+  transform: scale(0.85) translateX(-95%) translateY(-20%) !important;
 }
 .fade-slide-enter-to,
 .fade-slide-leave-from {
   opacity: 1;
-  transform: scale(1) translateX(0%) translateY(0%)
+  transform: scale(1) translateX(-100%) translateY(0%) !important;
 }
 
 .ellipsis-menu-wrapper {
@@ -51,12 +54,14 @@ const opened = ref(false);
 }
 
 .ellipsis-menu-wrapper ul {
-  position: absolute;
-  right: 0;
+  position: fixed;
+  top: var(--dropdown-y);
+  left: var(--dropdown-x);
   background-color: var(--bulma-scheme-main);
   border-radius: var(--bulma-radius-small);
   box-shadow: var(--bulma-shadow);
   z-index: 100;
+  transform: scale(1) translateX(-100%) translateY(0%);
 }
 
 .ellipsis-menu-wrapper li {
