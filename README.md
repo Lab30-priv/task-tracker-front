@@ -1,5 +1,63 @@
-# Vue 3 + TypeScript + Vite
+# Веб-интерфейс менеджера проектов
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+## Технологии
+Фронтенд на фреймворке `Vue3` с использованием `typescript` и `vite`. Собирается в Docker контейнер.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## Docker
+
+### Запуск
+На примере `docker-compose.yml`
+```yml
+tm-frontend:
+  image: tm-front:latest
+  ports:
+    - "5051:80"
+  environment:
+    - TM_BACKEND_URL="http://120.0.0.1:5050/
+```
+### Сборка
+Необходимо установленная `Node.js` и менеджер пакетов `npm`
+
+Установка зависимостей (выполнятеся один раз)
+```
+npm i
+```
+
+Для каждой сборки выполнятеся комманда представленная ниже (на примере Windows, для Linux аналогично)
+```
+rmdir /s /q dist && npm run build && docker build . -t tm-front
+```
+
+## Для разарботчиков
+Необходимо установленная `Node.js` и менеджер пакетов `npm`
+
+Скачивание кода
+```
+git clone https://github.com/Lab30-priv/task-tracker-front.git
+```
+
+Перейти в папку проекта и установить зависимости
+```
+npm i
+```
+
+Запуск live сервера для разработки
+```
+npm run dev
+```
+
+Проверьте файл .env.development, чтобы был указан правильный путь до бэкэнда `VITE_BACKEND_URL`
+
+### Docker
+
+Логика работы: делается статический билд и загружается в контейнер. В контейнере работает nginx для переадресации на бэкэнд и раздачи статических файлов.
+
+Для упаковки в docker контейнер нужно сначала сделать билд проекта
+```
+npm run build
+```
+
+И потом запусить
+```
+docker build . -t tm-front
+```
