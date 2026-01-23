@@ -113,7 +113,7 @@ function generateTaskOptions(task: TaskWithNames) {
         <Plus class="w-1em h-1em" />
       </RouterLink>
       <RouterLink class="button flex-hc" :to="`/projects/edit/${projectInfo.project.project_id}`"
-        v-if="projectInfo.role == 2 || isAdmin">Edit Project
+        v-if="isAdmin">Edit Project
         <Pencil class="w-1em h-1em" />
       </RouterLink>
     </p>

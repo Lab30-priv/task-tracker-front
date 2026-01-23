@@ -19,8 +19,8 @@ const routes = [
   { path: '/profile', component: ProfileView },
   { path: '/projects', component: ProjectsView },
   { path: '/project/:id', component: ProjectView },
-  { path: '/projects/create', component: CreateProject },
-  { path: '/projects/edit/:id', component: CreateProject },
+  { path: '/projects/create', component: CreateProject, meta: { adminRightsRequired: true } },
+  { path: '/projects/edit/:id', component: CreateProject, meta: { adminRightsRequired: true } },
   { path: '/tasks/create', component: CreateTask },
   { path: '/tasks/create/:id', component: CreateTask },
   { path: '/tasks/edit/:id', component: CreateTask },
@@ -35,16 +35,20 @@ const router = createRouter({
   routes,
 })
 
-router.beforeEach((to, _, next) => {
+router.beforeEach((to, from, next) => {
   const isAuthenticated = localStorage.getItem("token");
+  const isAdmin = localStorage.getItem("id") == "65535";
+
+  if (to.meta.adminRightsRequired && !isAdmin) {
+    next(from);
+  }
 
   if (!to.meta.dontRequiresAuth && !isAuthenticated) {
     // Redirect to login if the route requires auth and the user is not logged in
     next('/login');
-  } else {
-    // Proceed to the route
-    next();
   }
+  // Proceed to the route
+  next();
 });
 
 export default router

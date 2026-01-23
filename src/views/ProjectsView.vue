@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { getAllProjects, type ProjectWithCounts } from '../api/projects';
 import { useRouter } from 'vue-router';
 import { Users } from 'lucide-vue-next';
+import { store } from '../storage';
 
 const router = useRouter();
 
@@ -20,10 +21,12 @@ function openProjectPage(id: number) {
   router.push(`/project/${id}`)
 }
 
+const isAdmin = computed(()=>store.id == 65535);
+
 </script>
 <template>
   <h3 class="title">Projects</h3>
-  <p class="buttons">
+  <p class="buttons" v-if="isAdmin">
     <RouterLink class="button is-link" to="/projects/create">Create Project</RouterLink>
   </p>
   <table class="projects-table table is-bordered is-fullwidth is-hoverable">
