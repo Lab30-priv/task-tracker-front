@@ -38,6 +38,9 @@ function endAdminSessionButton(){
         <li v-if="store.id !== 65535">
           <RouterLink to="/" :class="{ 'is-active': $route.path === '/' }" class="flex-vc"><Library class="w-1em h-1em"/> <span>Home</span></RouterLink>
         </li>
+        <li v-else>
+          <RouterLink to="/statistics" :class="{ 'is-active': $route.path === '/statistics' }" class="flex-vc"><Library class="w-1em h-1em"/> <span>Statistics</span></RouterLink>
+        </li>
         <li>
           <RouterLink to="/projects" :class="{ 'is-active': $route.path === '/projects' }" class="flex-vc"><Layers class="w-1em h-1em"/><span>Projects</span></RouterLink>
         </li>

@@ -11,6 +11,7 @@ import UserView from '../views/UserView.vue'
 import AdminLoginView from '../views/AdminLoginView.vue'
 import UsersView from '../views/UsersView.vue'
 import CreateUser from '../views/CreateUser.vue'
+import Statistics from '../views/Statistics.vue'
 
 const routes = [
   { path: '/', component: HomeView },
@@ -21,6 +22,7 @@ const routes = [
   { path: '/project/:id', component: ProjectView },
   { path: '/projects/create', component: CreateProject, meta: { adminRightsRequired: true } },
   { path: '/projects/edit/:id', component: CreateProject, meta: { adminRightsRequired: true } },
+  { path: '/statistics', component: Statistics, meta: { adminRightsRequired: true } },
   { path: '/tasks/create', component: CreateTask },
   { path: '/tasks/create/:id', component: CreateTask },
   { path: '/tasks/edit/:id', component: CreateTask },
